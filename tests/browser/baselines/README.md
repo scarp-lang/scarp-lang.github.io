@@ -1,5 +1,34 @@
 # Scarp website visual regression references
 
+## Reviewed v0.0.7-alpha.5 release snapshots — 29 November 2026
+
+The newly published alpha.5 release adds an announcement and search directory
+entry, intentionally extending three full-page screenshots. All four production
+Chrome captures from [QA run 46280394177](https://github.com/scarp-lang/scarp-lang.github.io/actions/runs/46280394177)
+were inspected for desktop and mobile layout, typography, color themes and
+release-card ordering. The other 14 browser tests passed in that run; its sole
+failure was intentional baseline drift. The support capture is byte-identical
+to the previous reference.
+
+[Scoped exact-hash refresh run 46280619414](https://github.com/scarp-lang/scarp-lang.github.io/actions/runs/46280619414)
+verified all four archive-extracted PNGs against the SHA-256 digests below,
+then committed **only** the three modified screenshot references at
+`7ed272eab7be15e481910b8bbec78965324b44e7`. Independent local Git
+blob SHA-1 recomputation matched every committed PNG blob:
+`938254f0373dcf8af4a2acdb79ad497304c4f217`,
+`b8e98f2b1f0e1f28931fdfc162762248c1711348`,
+`cf8fdd6af7691952bc782f779d23c86179518f22` and the unchanged
+support blob `1ead98e326f06fe2114dc9123f70d429d40c0645`.
+The temporary write-scoped refresh workflow is removed; normal CI remains
+read-only with strict dimensions and the original **0.35%** pixel threshold.
+
+| Reference PNG | Viewport | Snapshot height | Reviewed SHA-256 |
+| --- | --- | --- | --- |
+| `home-desktop-light.png` | 1280 × 800, light | 9,164px | `b1dd25cc0af5880eb48c802c5fc4144a12a3723c34614a341eb35ad922ea070e` |
+| `home-mobile-dark.png` | 390 × 844, dark | 15,514px | `2c31f9ac5429768c434e59b09153e11d5405deb6b62e080566d18aad7af0807e` |
+| `search-mobile-light.png` | 390 × 844, light | 10,746px | `0239f78336f5583b01786d836cd4c0cb85b325822ba143d72c511b7d8d2c56d9` |
+| `support-desktop-dark.png` | 1280 × 800, dark | 4,549px (unchanged) | `aa137f21abe266bd89c50b02d494e6bbfe0686d389fe81a482c551b342b5aa0a` |
+
 ## Reviewed v0.0.7-alpha.3 release snapshots — 27 November 2026
 
 The new alpha.3 announcement and search entry intentionally extend the desktop
