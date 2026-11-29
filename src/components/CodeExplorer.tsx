@@ -1,4 +1,5 @@
 import { getExamples } from "../data/examples";
+import { publishedCompiler } from "../data/releases.ts";
 import CodeBlock from "./CodeBlock.tsx";
 
 export default function CodeExplorer() {
@@ -43,7 +44,7 @@ export default function CodeExplorer() {
       ))}
       <div className="code-caption">
         <span className="status-dot" aria-hidden="true"></span>Scarp
-        v0.0.5-alpha.1 <span>·</span> also checked with alpha.4
+        v0.0.5-alpha.1 <span>·</span> also checked with {publishedCompiler.tag}
       </div>
     </div>
   );

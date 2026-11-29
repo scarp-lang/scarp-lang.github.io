@@ -58,9 +58,9 @@ test("keywords, casing, prefixes, and multiple terms find relevant pages", () =>
   assert.equal(searchEntriesFor("interactive input")[0]?.path, "/news/alpha10-interactive-arrays/");
   assert.equal(searchEntriesFor("fixed array")[0]?.path, "/news/alpha10-interactive-arrays/");
   assert.equal(searchEntriesFor("अल्फा दस")[0]?.path, "/news/alpha10-interactive-arrays/");
-  assert.equal(searchEntriesFor("bigint")[0]?.path, "/news/alpha9-bigint-reports/");
+  assert(searchEntriesFor("bigint").some(entry => entry.path === "/news/alpha9-bigint-reports/"));
   assert.equal(searchEntriesFor("json v2")[0]?.path, "/news/alpha9-bigint-reports/");
-  assert.equal(searchEntriesFor("बड़े पूर्णांक")[0]?.path, "/news/alpha9-bigint-reports/");
+  assert(searchEntriesFor("बड़े पूर्णांक").some(entry => entry.path === "/news/alpha9-bigint-reports/"));
   assert.equal(searchEntriesFor("elif")[0]?.path, "/news/alpha6-conditional-unicode/");
   assert.equal(searchEntriesFor("यूनिकोड")[0]?.path, "/news/alpha6-conditional-unicode/");
   assert.equal(searchEntriesFor("टपल")[0]?.path, "/news/alpha6-input-tuples/");
@@ -141,5 +141,18 @@ test("systems programming roadmap is discoverable in English and Hindi", () => {
  test("alpha.3 generic features and Hindi aliases are discoverable", () => {
   for (const query of ["generic specialization", "contextual inference", "जेनेरिक फंक्शन"]) {
     assert(searchEntriesFor(query).some(entry => entry.path === "/news/v007-alpha3-generics-native/"), query);
+  }
+});
+
+
+test("alpha.5 tensor release is discoverable in English and Hindi", () => {
+  for (const query of ["batched matmul", "autodiff", "AdamW", "SCBIGV01", "टेंसर", "स्वचालित अवकलन"]) {
+    assert(searchEntriesFor(query).some(entry => entry.path === "/news/v007-alpha5-tensors-native/"), query);
+  }
+});
+
+test("alpha.4 release is discoverable in English and Hindi", () => {
+  for (const query of ["native recursion", "file-backed BigInt", "scarp bigint", "रिकर्शन", "बड़े पूर्णांक"]) {
+    assert(searchEntriesFor(query).some(entry => entry.path === "/news/v007-alpha4-recursion-bigint/"), query);
   }
 });

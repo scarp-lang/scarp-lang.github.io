@@ -26,7 +26,7 @@ export default function ArticlePage() {
       </h2>
       <p>
         The current Rust implementation lexes, parses, resolves, and interprets
-        Scarp programs through <code>scarp exec</code>. The experimental <code>scarp native-object</code> command emits restricted x86-64 ELF64 relocatable objects for an external linker. There is no general <code>scarp compile</code> executable-generation command or stable native ABI.
+        Scarp programs through <code>scarp exec</code>. The experimental <code>scarp native-object</code> command emits restricted x86-64 ELF64 relocatable objects for an external linker. Alpha.5 also supports a narrow Linux x86-64 ELF64 standalone executable path for bounded pure scalar programs. Unsupported constructs are rejected; no general cross-platform compilation or stable native ABI is promised.
       </p>
       <h2 id={"where-can-i-try-it"}>Where can I try it?</h2>
       <p>
@@ -54,10 +54,10 @@ export default function ArticlePage() {
         Can I train AI models with Scarp?
       </h2>
       <p>
-        The interpreter has numerical primitives, including vectors, tiles,
-        losses, and explicit loss gradients. It is not a complete model-training
-        framework. Automatic differentiation, GPU execution, and general tensors
-        need further milestones. See the <a href={"/ai/"}>AI direction</a>.
+        The alpha.5 interpreter supports shaped float tensors, selected reverse-mode
+        automatic differentiation and SGD/Adam/AdamW optimization with explicit
+        resource budgets. These are useful foundations, not a full production
+        model-training framework or GPU runtime. See the <a href={"/ai/"}>AI direction</a>.
       </p>
       <h2 id={"does-scarp-require-manual-memory-management"}>
         Does Scarp require manual memory management?
