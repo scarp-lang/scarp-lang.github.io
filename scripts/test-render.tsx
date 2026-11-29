@@ -98,6 +98,7 @@ test('code examples are labelled, visible and navigable without JavaScript', () 
     assert(html.includes(`id="example-${id}"`));
   }
   assert.equal((html.match(/class="example-panel-title"/g) ?? []).length, 3);
+  assert(html.includes('also checked with ' + publishedCompiler.tag));
 });
 
 test('directory and index-file aliases resolve to the canonical page', () => {
