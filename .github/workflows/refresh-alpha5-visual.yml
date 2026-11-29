@@ -1,0 +1,51 @@
+name: Refresh reviewed alpha.5 screenshot references
+on:
+  push:
+    branches: [website-alpha4-release-audit]
+    paths: ['.github/workflows/refresh-alpha5-visual.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  refresh:
+    if: github.repository == 'scarp-lang/scarp-lang.github.io' && github.ref == 'refs/heads/website-alpha4-release-audit' && github.event.head_commit.message == 'Stage exact alpha.5 visual baseline refresh'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: website-alpha4-release-audit
+          fetch-depth: 2
+      - name: Download the exact independently inspected Chrome screenshots
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "98eb25b70baabb0b72c9da31802835f7f0423fcd"
+          mkdir -p "$RUNNER_TEMP/alpha5-review"
+          gh run download 46280394177 --repo scarp-lang/scarp-lang.github.io --name browser-visual-review --dir "$RUNNER_TEMP/alpha5-review"
+          cd "$RUNNER_TEMP/alpha5-review"
+          sha256sum -c <<'HASHES'
+          b1dd25cc0af5880eb48c802c5fc4144a12a3723c34614a341eb35ad922ea070e  home-desktop-light.png
+          2c31f9ac5429768c434e59b09153e11d5405deb6b62e080566d18aad7af0807e  home-mobile-dark.png
+          0239f78336f5583b01786d836cd4c0cb85b325822ba143d72c511b7d8d2c56d9  search-mobile-light.png
+          aa137f21abe266bd89c50b02d494e6bbfe0686d389fe81a482c551b342b5aa0a  support-desktop-dark.png
+          HASHES
+      - name: Replace only three reviewed references
+        run: |
+          set -euo pipefail
+          root=tests/browser/baselines
+          cmp "$RUNNER_TEMP/alpha5-review/support-desktop-dark.png" "$root/support-desktop-dark.png"
+          for file in home-desktop-light.png home-mobile-dark.png search-mobile-light.png; do
+            cp "$RUNNER_TEMP/alpha5-review/$file" "$root/$file"
+            git add -- "$root/$file"
+          done
+          test "$(git diff --cached --name-only | wc -l)" -eq 3
+          git diff --cached --name-only | sort > "$RUNNER_TEMP/changed.txt"
+          printf '%s\n' "$root/home-desktop-light.png" "$root/home-mobile-dark.png" "$root/search-mobile-light.png" | sort > "$RUNNER_TEMP/expected.txt"
+          diff -u "$RUNNER_TEMP/expected.txt" "$RUNNER_TEMP/changed.txt"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh three independently reviewed alpha.5 visual baselines'
+          git push origin HEAD:refs/heads/website-alpha4-release-audit
