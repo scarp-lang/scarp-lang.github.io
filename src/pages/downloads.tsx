@@ -186,8 +186,8 @@ export default function DownloadsPage() {
           has separate instructions pinned to {project.tag}; do not use its old
           CLI commands with the new package.
         </p>
-        <h2>New in {publishedCompiler.tag}: generics, strings and native locals</h2>
-        <p>Alpha.4 adds bounded native recursion, nested private aggregate locals, contextual generic inference and experimental file-backed BigInt arithmetic. The native ABI still uses integer parameters and a checked integer result. Since alpha.2, <code>scarp native-object</code> emits relocatable x86-64 ELF64 objects for external linking; <code>scarp exec</code> remains interpreter-backed. New projects use <code>scarp.project</code>. Read <a href="/news/v007-alpha4-recursion-bigint/">the alpha.4 release guide</a>, <a href="/news/v007-alpha1-native-loops/">the historical alpha.1 guide</a> and <a href={publishedCompiler.release}>official release notes</a>.</p>
+        <h2>New in {publishedCompiler.tag}: tensors, gradients and bounded native output</h2>
+        <p>Alpha.5 adds shaped tensors, broadcasting, batched matrix multiplication, bounded automatic differentiation with SGD/Adam/AdamW, explicit signed/unsigned types through 128 bits, and checksummed BigInt file conversion. It can emit standalone Linux x86-64 ELF64 executables for a restricted pure scalar subset; unsupported features, including tensor-native compilation, are rejected. <code>scarp exec</code> remains interpreter-backed, and <code>scarp native-object</code> continues to produce relocatable objects. New projects use <code>scarp.project</code>. Read <a href="/news/v007-alpha5-tensors-native/">the alpha.5 release guide</a>, <a href="/news/v007-alpha4-recursion-bigint/">the alpha.4 history</a> and <a href={publishedCompiler.release}>official release notes</a>.</p>
         <p>For the earlier Rust callable handles and execution receipts, see
           <a href="/news/alpha19-host-callables/"> the alpha.19 guide</a>.</p>
         <h2>Introduced in alpha.18: execution and immutable arrays</h2>

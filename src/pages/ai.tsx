@@ -1,4 +1,5 @@
 import Article from "../layouts/Article.tsx";
+import { publishedCompiler } from "../data/releases.ts";
 
 export default function ArticlePage() {
   return (
@@ -52,6 +53,12 @@ export default function ArticlePage() {
         inference runtime nor random sampling. Read the{" "}
         <a href="/news/alpha6-ranking-temperature/">tested numerical examples</a>.
       </p>
+      <h2 id="alpha5-tensors">Published alpha.5 · tensors and differentiation</h2>
+      <p>The reviewed <a href={publishedCompiler.release}>{publishedCompiler.tag}</a> release
+        adds interpreter-backed shaped float tensors, broadcasting, batched matrix multiplication,
+        reshaping, reductions, bounded reverse-mode automatic differentiation and SGD/Adam/AdamW
+        training updates. See <a href="/news/v007-alpha5-tensors-native/">the release evidence and limits</a>.
+        This is not a GPU implementation, unrestricted autodiff graph or mature framework.</p>
       <h2 id={"what-that-enables"}>What that enables</h2>
       <p>
         You can explore small numerical programs, combine operations inside
@@ -59,15 +66,16 @@ export default function ArticlePage() {
         bound selected execution and numerical allocation resources.
       </p>
       <p>
-        These are interpreter primitives. Explicit loss gradients do not
-        constitute an automatic differentiation engine.
+        The older v0.0.5-alpha.1 numerical primitives provided explicit gradients,
+        not a general differentiation engine. Alpha.5 now adds bounded automatic
+        differentiation for supported scalar and tensor expressions.
       </p>
       <h2 id={"future-milestones"}>Future milestones</h2>
       <p>
-        General tensors, automatic differentiation, GPU backends, native
-        compilation, and domain libraries need separate integration decisions
-        and implementation work. A full model-training framework is not part of
-        the published release.
+        Broader tensor operators, GPU backends, production model-training infrastructure,
+        domain libraries and a general native compiler still require further
+        design, integration and testing. The published automatic differentiation
+        and restricted Linux scalar executable backend are experimental.
       </p>
       <p>
         There are no published speed comparisons with Python, C++, or Rust, and

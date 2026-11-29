@@ -28,7 +28,7 @@ export const ecosystemProjects = [
     status: "Experimental prerelease",
     version: publishedCompiler.tag,
     summary: "The official Rust interpreter, language implementation, CLI, and release source.",
-    limitation: "Published alpha.4 adds bounded native recursion, nested private aggregates, contextual generic inference and experimental file-backed BigInt arithmetic. Alpha.2 introduced experimental native-object emission for x86-64 ELF64 relocatable objects. CLI program execution remains interpreter-backed; general native executable compilation, integrated LSP, GPU runtime and stable Rust ABI are not provided.",
+    limitation: "Published alpha.5 adds shaped tensors, bounded differentiation and optimizers, typed 128-bit integers, and experimental standalone Linux x86-64 ELF64 output for a restricted scalar subset. Ordinary scarp exec remains interpreter-backed. A general native backend, integrated LSP, GPU runtime and stable ABI are not provided.",
     website: `${project.repo}/releases`,
     source: project.repo,
     evidence: publishedCompiler.release,

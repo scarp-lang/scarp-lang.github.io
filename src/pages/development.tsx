@@ -44,14 +44,14 @@ export default function DevelopmentPage() {
         <h2>What you can use</h2>
         <p>
           The current public <a href={publishedCompiler.release}>{publishedCompiler.tag}</a>
-          adds bounded native recursion, nested private aggregate locals, contextual generic inference and experimental file-backed BigInt arithmetic. The public native ABI remains integer-only. Alpha.2 introduced the native-object CLI for relocatable x86-64 ELF64 objects; alpha.1 introduced bounded native loops, reusable interpreter frames and additional numerical operations. Alpha.20 added decimal literals, tuple operations and canonical lowercase project scaffolding; alpha.19 introduced checked host handles;
+          adds interpreter-backed shaped tensors, bounded automatic differentiation and optimizers, fixed-width integers through 128 bits, and experimental standalone Linux ELF64 executables for a narrow pure scalar subset. Alpha.2 introduced the native-object CLI for relocatable x86-64 ELF64 objects; alpha.1 introduced bounded native loops, reusable interpreter frames and additional numerical operations. Alpha.20 added decimal literals, tuple operations and canonical lowercase project scaffolding; alpha.19 introduced checked host handles;
           alpha.15 bounded CLI inspections and expanded checked shift kernels.
           Alpha.14 previously improved nested pattern diagnostics, editor cache
           quotas and checked arithmetic; alpha.13 added workspace-safe
           snapshots, alpha.12 typed aggregates, alpha.11 exact decimals and
           alpha.10 interactive input. Numerical ranking, symbol inspection and
           project tests remain. Read the
-          {" "}<a href="/news/v007-alpha4-recursion-bigint/">v0.0.7-alpha.4 overview</a>,
+          {" "}<a href="/news/v007-alpha5-tensors-native/">v0.0.7-alpha.5 overview</a>,
           {" "}<a href="/news/v007-alpha1-native-loops/">historical alpha.1 overview</a>,
           {" "}<a href="/releases/">release comparison</a> or
           {" "}<a href="/downloads/">current packages</a>.
@@ -76,8 +76,10 @@ export default function DevelopmentPage() {
         <h2>Known limitations</h2>
         <ul>
           <li>
-            Ordinary program execution is interpreted. The experimental native-object
-            command emits restricted x86-64 ELF64 relocatable objects, not executables.
+            Ordinary <code>scarp exec</code> program execution is interpreted. The experimental
+            native-object command emits relocatable x86-64 ELF64 objects; a separate
+            alpha.5 backend emits standalone Linux x86-64 ELF64 executables only
+            for a restricted bounded pure scalar subset.
           </li>
           <li>
             Source imports are bounded and relative. Runtime module globals and
@@ -87,8 +89,8 @@ export default function DevelopmentPage() {
             The latest published interpreter supports bounded records, variants, lists and maps; native backend support for aggregates remains limited. Bounded user-defined generic functions are available; unrestricted generic types, a broad standard library and package manager are not established.
           </li>
           <li>
-            There is no general tensor engine, automatic differentiation, or GPU
-            backend.
+            Shaped source tensors and selected bounded differentiation are available,
+            but there is no GPU backend or complete model-training framework.
           </li>
           <li>
             The interpreter reports the first error. Execution limits bound
@@ -113,7 +115,7 @@ export default function DevelopmentPage() {
             explicit failure reporting in the experimental native kernel API.</li>
           <li>Compiler-owned x86-64 ELF64 relocatable object emission for a
             restricted integer subset through Rust host APIs and native-object;
-            bounded calls, loops, self and mutual recursion, and private nested aggregate locals are supported; each aggregate value has at most 32 integer or Boolean leaves.</li>
+            bounded calls, loops, recursion and private nested aggregate locals are supported; alpha.5 additionally emits standalone Linux x86-64 scalar-subset executables, not general kernel-ready programs.</li>
           <li>Lifetime scope retirement and immutable shared storage in the
             interpreter, with bounded reuse of completed function frame buffers.</li>
         </ul>
@@ -122,8 +124,9 @@ export default function DevelopmentPage() {
           <a href={`${project.repo}/blob/${publishedCompiler.sourceCommit}/docs/native-elf64.md`}>native object design</a>
           {" "}and{" "}
           <a href={`${project.repo}/blob/${publishedCompiler.sourceCommit}/docs/memory-lifetimes.md`}>Lifetime design</a>.
-          The native object API targets x86-64 ELF64 even when the compiler runs
-          on Windows or macOS. It is not a portable executable toolchain.
+          Native object output targets x86-64 ELF64 even when the compiler runs
+          on Windows or macOS. Alpha.5 native executable output is limited to Linux x86-64
+          pure scalar programs and is not a portable executable toolchain.
         </p>
         <h3>Proposed engineering gates for kernel development</h3>
         <ol>

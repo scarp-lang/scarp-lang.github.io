@@ -67,6 +67,13 @@ export default function ArticlePage() {
         checked shifts and operator-span errors. CLI execution remains
         interpreter-backed, with no integrated LSP or general native compiler.
       </p>
+      <h2 id="published-alpha5">Published alpha.5 · bounded tensors and native executables</h2>
+      <p>The <a href="/news/v007-alpha5-tensors-native/">published v0.0.7-alpha.5</a>
+        release adds shaped tensors, reverse-mode automatic differentiation,
+        checked optimizers and explicit 128-bit fixed-width integer types.
+        A narrow Linux x86-64 ELF64 executable backend handles bounded pure scalar
+        programs only. These capabilities are experimental, not a full scientific
+        or cross-platform native compilation toolchain.</p>
       <h2 id="next-priorities">Next priorities · Reliable developer tooling</h2>
       <p>
         Source indexing offers a foundation for future editor integrations,
@@ -109,10 +116,10 @@ export default function ArticlePage() {
           alpha.6.4
         </a>, following the merged work in{" "}
         <a href="https://github.com/scarp-lang/scarp/pull/153">compiler PR #153</a>.
-        These are bounded numerical primitives, not a complete scientific
-        stack. General tensors, ODE solvers,
-        automatic differentiation, GPU execution and stable <code>scarp.*</code>
-        scientific namespaces are not implemented.
+        These early primitives now have a separately reviewed alpha.5 successor
+        with shaped tensors and selected automatic differentiation. ODE solvers,
+        GPU execution, general-purpose scientific namespaces and a complete
+        training stack remain outside the published release.
       </p>
       <p>
         Read the{" "}
@@ -128,9 +135,10 @@ export default function ArticlePage() {
       <p>
         Scarp aims to make AI development more approachable through language and
         tooling design. Today’s numerical values are an early foundation. A
-        complete AI framework, automatic differentiation, GPU execution, general
-        tensors, and a mature package ecosystem require separate design and
-        implementation milestones.
+        complete AI framework, GPU execution, wider tensor coverage,
+        and a mature package ecosystem require separate design and
+        implementation milestones; alpha.5 already provides selected bounded
+        automatic differentiation and optimizers.
       </p>
       <p>
         <a href={"/ai/"}>Explore the AI direction →</a>

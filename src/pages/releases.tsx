@@ -31,11 +31,11 @@ export default function ReleasesPage() {
           <h2>{publishedCompiler.tag}</h2>
         </div>
         <div className="prose">
-          <h3>Bounded native recursion, nested aggregates and file-backed BigInt.</h3>
-          <p>Alpha.4 extends contextual generic inference and supports bounded self and mutual recursion in the experimental Rust ELF64 entry API, with independent resource limits.</p>
-          <p>Nested fixed arrays, tuples and records can occupy private native frames with up to 32 integer or Boolean leaves per value. The experimental <code>scarp bigint</code> command provides bounded file-backed addition, subtraction, one-limb multiplication and checked division.</p>
-          <p><strong><code>scarp exec</code> still interprets Scarp source.</strong> Since alpha.2, <code>scarp native-object</code> can emit experimental x86-64 ELF64 relocatable objects for an external linker. This is not a general executable compiler or stable ABI.</p>
-          <p>Read <a href="/news/v007-alpha4-recursion-bigint/">the alpha.4 release overview</a>,{" "}<a href="/news/v007-alpha3-generics-native/">historical alpha.3 coverage</a>,{" "}<a href="/news/v007-alpha1-native-loops/">the historical v0.0.7-alpha.1 overview</a>,{" "}<a href="/news/alpha20-native-decimal-tuples/">alpha.20 history</a>, or <a href={publishedCompiler.release}>official release notes</a>.</p>
+          <h3>Shaped tensors, checked gradients and restricted native executables.</h3>
+          <p>Alpha.5 adds shaped floating-point tensors, broadcasting, batched matrix multiplication, reshape, transpose, concatenation and reductions. The interpreter supports bounded reverse-mode differentiation and SGD, Adam and AdamW optimizer updates.</p>
+          <p>Explicit fixed-width signed and unsigned integers through 128 bits, Integral and Bitwise generic constraints, checksummed SCBIGV01 BigInt conversion and path-sensitive interpreter binding retirement are new. Tensor graphs and optimizers have explicit resource budgets.</p>
+          <p><strong><code>scarp exec</code> still interprets Scarp source.</strong> The new Linux x86-64 ELF64 executable output accepts only a bounded pure scalar subset and rejects unsupported constructs. The older <code>scarp native-object</code> emits relocatable objects; neither is a general compiler or stable ABI.</p>
+          <p>Read <a href="/news/v007-alpha5-tensors-native/">the alpha.5 release overview</a>,{" "}<a href="/news/v007-alpha4-recursion-bigint/">historical alpha.4 coverage</a>,{" "}<a href="/news/v007-alpha3-generics-native/">historical alpha.3 coverage</a>,{" "}<a href="/news/v007-alpha1-native-loops/">the historical v0.0.7-alpha.1 overview</a>,{" "}<a href="/news/alpha20-native-decimal-tuples/">alpha.20 history</a>, or <a href={publishedCompiler.release}>official release notes</a>.</p>
           <p>
             Pre-built archives cover Windows x64, Linux x64 GNU and macOS
             Apple Silicon. This is an alpha, not a stable compiler.
