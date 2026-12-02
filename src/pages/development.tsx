@@ -44,14 +44,15 @@ export default function DevelopmentPage() {
         <h2>What you can use</h2>
         <p>
           The current public <a href={publishedCompiler.release}>{publishedCompiler.tag}</a>
-          adds interpreter-backed shaped tensors, bounded automatic differentiation and optimizers, fixed-width integers through 128 bits, and experimental standalone Linux ELF64 executables for a narrow pure scalar subset. Alpha.2 introduced the native-object CLI for relocatable x86-64 ELF64 objects; alpha.1 introduced bounded native loops, reusable interpreter frames and additional numerical operations. Alpha.20 added decimal literals, tuple operations and canonical lowercase project scaffolding; alpha.19 introduced checked host handles;
+          adds Option-returning collection access, MapKey constraints, extended differentiation and runtime accounting. The earlier v0.0.7-alpha.5 introduced interpreter-backed shaped tensors, bounded automatic differentiation and optimizers, fixed-width integers through 128 bits, and experimental standalone Linux ELF64 executables for a narrow pure scalar subset. Alpha.2 introduced the native-object CLI for relocatable x86-64 ELF64 objects; alpha.1 introduced bounded native loops, reusable interpreter frames and additional numerical operations. Alpha.20 added decimal literals, tuple operations and canonical lowercase project scaffolding; alpha.19 introduced checked host handles;
           alpha.15 bounded CLI inspections and expanded checked shift kernels.
           Alpha.14 previously improved nested pattern diagnostics, editor cache
           quotas and checked arithmetic; alpha.13 added workspace-safe
           snapshots, alpha.12 typed aggregates, alpha.11 exact decimals and
           alpha.10 interactive input. Numerical ranking, symbol inspection and
           project tests remain. Read the
-          {" "}<a href="/news/v007-alpha5-tensors-native/">v0.0.7-alpha.5 overview</a>,
+          {" "}<a href="/news/v008-alpha1-collections-runtime/">current release overview</a>,
+          {" "}<a href="/news/v007-alpha5-tensors-native/">historical v0.0.7-alpha.5 overview</a>,
           {" "}<a href="/news/v007-alpha1-native-loops/">historical alpha.1 overview</a>,
           {" "}<a href="/releases/">release comparison</a> or
           {" "}<a href="/downloads/">current packages</a>.

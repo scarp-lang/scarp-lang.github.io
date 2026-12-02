@@ -88,6 +88,8 @@ export default function FeaturesPage() {
           their <a href="/news/alpha6-ranking-temperature/">version-specific examples</a>.
           They do not add a native compilation CLI or a training framework.
         </p>
+        <h2>Published v0.0.8-alpha.1 additions</h2>
+        <p>MapKey constraints, Option-returning collection access and extended tensor differentiation are covered in <a href="/news/v008-alpha1-collections-runtime/">the current release overview</a>.</p>
         <h2>Published v0.0.7-alpha.5 additions</h2>
         <p>Shaped tensors now support broadcasting, batched matrix multiplication and reductions. Bounded reverse-mode differentiation, SGD/Adam/AdamW and source-visible fixed-width signed/unsigned integers up to 128 bits are included. An experimental Linux x86-64 ELF64 executable backend accepts a restricted pure scalar subset; tensor programs still use the interpreter. See <a href="/news/v007-alpha5-tensors-native/">the release overview</a> for evidence and limits.</p>
         <h2>Know the boundaries</h2>
@@ -103,7 +105,7 @@ export default function FeaturesPage() {
           <a href="/news/alpha12-records-collections/"> Alpha.12</a>
           added records, variants, option/result and immutable lists/maps
           in the interpreter; <a href="/news/alpha11-exact-decimal/">alpha.11</a>
-          introduced exact decimal arithmetic. The current alpha.5 prerelease supports
+          introduced exact decimal arithmetic. The published interpreter supports
           bounded generic functions, source tensors and selected automatic differentiation,
           but a general native compiler for all language features, package manager,
           GPU execution and full training framework remain outside the published capabilities. Execution budgets do not measure total process memory

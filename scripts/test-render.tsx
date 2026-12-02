@@ -624,6 +624,7 @@ test('alpha.14 announcement, tagged source and search/feed discovery', async () 
 
 test('recent release articles remain source-pinned and discoverable', async () => {
   const articles = [
+    { path: '/news/v008-alpha1-collections-runtime/', date: '2026-12-01', source: '1fb543716cdac3ecf99d271a071c3129cfc6ab86', tokens: ['v0.0.8-alpha.1', 'MapKey', 'map_get', 'array_get', 'list_get', 'vector-Jacobian', 'scarp exec'] },
     { path: '/news/v007-alpha5-tensors-native/', date: '2026-11-29', source: 'e36ad4164244742bdfea65465783e274686dacda', tokens: ['v0.0.7-alpha.5', 'broadcasting', 'AdamW', 'Integral', 'SCBIGV01', 'ELF64', 'scarp exec'] },
     { path: '/news/v007-alpha4-recursion-bigint/', date: '2026-11-28', source: 'e620bdcb512fbe909b08f1b4cc625865e4cdf339', tokens: ['v0.0.7-alpha.4', 'mutual recursion', '32 integer or Boolean leaves', 'scarp bigint', 'ELF64', 'scarp exec'] },
     { path: '/news/v007-alpha3-generics-native/', date: '2026-11-27', source: '44a3bb0a91e67570e46ce058a3f6211f8e5db0f5', tokens: ['v0.0.7-alpha.3', 'funcra', 'Option', 'Result', 'native-object', 'ELF64', 'scarp exec'] },
@@ -674,11 +675,12 @@ test('systems programming section distinguishes published evidence from proposed
 });
 
 
-test('current release entry points link the alpha.5 article and preserve interpreter boundary', () => {
+test('current release entry points link the current and historical articles and preserve interpreter boundary', () => {
   for (const path of ['/releases/', '/downloads/', '/development/', '/features/']) {
     const page = findPage(path);
     assert(page, path);
     const html = renderPage(page, developmentAssets);
+    assert(html.includes('href="/news/v008-alpha1-collections-runtime/"'), path);
     assert(html.includes('href="/news/v007-alpha5-tensors-native/"'), path);
   }
   const faq = findPage('/faq/');
