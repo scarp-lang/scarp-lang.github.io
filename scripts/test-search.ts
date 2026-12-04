@@ -151,6 +151,12 @@ test("alpha.5 tensor release is discoverable in English and Hindi", () => {
   }
 });
 
+test("v0.0.8-alpha.1 collection release is discoverable in English and Hindi", () => {
+  for (const query of ["MapKey", "map_get", "array_get", "list_get", "vector-Jacobian product", "मैप कुंजी", "टेंसर अवकलन"]) {
+    assert(searchEntriesFor(query).some(entry => entry.path === "/news/v008-alpha1-collections-runtime/"), query);
+  }
+});
+
 test("alpha.4 release is discoverable in English and Hindi", () => {
   for (const query of ["native recursion", "file-backed BigInt", "scarp bigint", "रिकर्शन", "बड़े पूर्णांक"]) {
     assert(searchEntriesFor(query).some(entry => entry.path === "/news/v007-alpha4-recursion-bigint/"), query);

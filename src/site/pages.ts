@@ -20,6 +20,7 @@ import Alpha10InteractiveArrays from "../pages/news/alpha10-interactive-arrays.t
 import Alpha11ExactDecimal from "../pages/news/alpha11-exact-decimal.tsx";
 import Alpha17ArraysInput from "../pages/news/alpha17-arrays-input.tsx";
 import Alpha18ExecLifetime from "../pages/news/alpha18-exec-lifetime.tsx";
+import V008Alpha1 from "../pages/news/v008-alpha1-collections-runtime.tsx";
 import V007Alpha5 from "../pages/news/v007-alpha5-tensors-native.tsx";
 import V007Alpha4 from "../pages/news/v007-alpha4-recursion-bigint.tsx";
 import V007Alpha3 from "../pages/news/v007-alpha3-generics-native.tsx";
@@ -74,6 +75,7 @@ export const pages: readonly SitePage[] = [
   { path: "/support/", Component: Support },
   { path: "/search/", Component: Search },
   { path: "/news/", Component: News },
+  { path: "/news/v008-alpha1-collections-runtime/", Component: V008Alpha1 },
   { path: "/news/v007-alpha5-tensors-native/", Component: V007Alpha5 },
   { path: "/news/v007-alpha4-recursion-bigint/", Component: V007Alpha4 },
   { path: "/news/v007-alpha3-generics-native/", Component: V007Alpha3 },

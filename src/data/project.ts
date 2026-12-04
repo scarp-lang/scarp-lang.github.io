@@ -49,6 +49,7 @@ export const socials = [
 ] as const;
 
 export const news = [
+  { date: '2026-12-01', category: 'Language release', title: 'Scarp v0.0.8-alpha.1: collection access and runtime improvements', description: 'Option-returning collection access, MapKey constraints, scalar IR improvements, tensor differentiation and bounded runtime accounting.', href: '/news/v008-alpha1-collections-runtime/' },
   { date: '2026-11-29', category: 'Language release', title: 'Scarp v0.0.7-alpha.5: tensors, gradients and bounded native executables', description: 'Shaped tensor operations, bounded automatic differentiation and optimizers, fixed-width integers, restricted Linux native executables and checksummed BigInt files.', href: '/news/v007-alpha5-tensors-native/' },
   { date: '2026-11-28', category: 'Language release', title: 'Scarp v0.0.7-alpha.4: bounded native recursion and file-backed BigInt', description: 'Bounded native recursion, nested frame aggregates, contextual inference and file-backed exact arithmetic.', href: '/news/v007-alpha4-recursion-bigint/' },
   { date: '2026-11-27', category: 'Language release', title: 'Scarp v0.0.7-alpha.3: generics, strings and native aggregate locals', description: 'Bounded generic functions, contextual inference, string operators and literals, private flat native aggregate locals and interpreter value retirement.', href: '/news/v007-alpha3-generics-native/' },

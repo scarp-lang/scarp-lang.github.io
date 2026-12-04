@@ -58,6 +58,27 @@ test("select newest published prerelease by publication timestamp, not API array
   }
 });
 
+test("v0.0.8-alpha.1 published archive metadata resolves each permanent download", () => {
+  const version = "v0.0.8-alpha.1";
+  const archives = [
+    { ...asset("windows", version), size: 2133770 },
+    { ...asset("linux", version), size: 2076626 },
+    { ...asset("macos", version), size: 1912212 },
+  ];
+  const current = published(version, "2026-12-01T15:44:11Z", archives);
+  for (const platform of Object.keys(latestDownloadPlatforms) as Array<keyof typeof latestDownloadPlatforms>) {
+    const expected = asset(platform, version);
+    assert.deepEqual(selectLatestDownload([newer, current], platform), {
+      kind: "ready", tag: version, filename: expected.name,
+      url: expected.browser_download_url, releaseUrl: `${githubReleasesUrl}/tag/${version}`,
+    });
+    const pending = { ...current, assets: archives.filter(item => item.name !== expected.name) };
+    assert.deepEqual(selectLatestDownload([newer, pending], platform), {
+      kind: "missing", tag: version, releaseUrl: `${githubReleasesUrl}/tag/${version}`,
+    });
+  }
+});
+
 test("latest missing architecture must not silently download an older release", () => {
   assert.deepEqual(selectLatestDownload([
     published(tag, "2026-11-23T08:33:14Z", [asset("windows")]), older,

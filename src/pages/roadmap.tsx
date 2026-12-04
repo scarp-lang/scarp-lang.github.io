@@ -74,6 +74,10 @@ export default function ArticlePage() {
         A narrow Linux x86-64 ELF64 executable backend handles bounded pure scalar
         programs only. These capabilities are experimental, not a full scientific
         or cross-platform native compilation toolchain.</p>
+      <h2 id="published-v008-alpha1">Published v0.0.8-alpha.1 · collection access and runtime</h2>
+      <p>The <a href="/news/v008-alpha1-collections-runtime/">v0.0.8-alpha.1 release</a> introduces MapKey constraints,
+        Option-returning collection lookups, extended tensor differentiation and improved runtime accounting.
+        These are published alpha features, not guarantees of stable APIs, a general native compiler or GPU support.</p>
       <h2 id="next-priorities">Next priorities · Reliable developer tooling</h2>
       <p>
         Source indexing offers a foundation for future editor integrations,

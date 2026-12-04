@@ -1,5 +1,22 @@
 # Scarp website visual regression references
 
+## Reviewed v0.0.8-alpha.1 release snapshots — 4 December 2026
+
+The alpha.1 announcement adds a release card to the desktop and mobile
+homepages and a news entry to the mobile search directory. The four captures
+from [browser QA run 46922977773](https://github.com/scarp-lang/scarp-lang.github.io/actions/runs/46922977773)
+were compared against the previous references, including the new card placement
+and wrapping. The other 14 browser tests passed. The support image is
+byte-identical; only the three changed references are refreshed. The browser
+test and its strict dimensions and pixel threshold are unchanged.
+
+| Reference PNG | Viewport | Snapshot height | Reviewed SHA-256 |
+| --- | --- | --- | --- |
+| `home-desktop-light.png` | 1280 × 800, light | 9,186px | `c1dfe38e2817c1d56663a399b854d79165c7deb22afcb8468f4b64fe8e138d16` |
+| `home-mobile-dark.png` | 390 × 844, dark | 15,848px | `d8ea5d5486d0d0a936c544f92d9afb9ca26f01c05d7a5d30a816c11ac188bd70` |
+| `search-mobile-light.png` | 390 × 844, light | 10,986px | `ad32497a5f8aefb351ecc04320c993f7b9b116e63786a6feccaa669648608cf0` |
+| `support-desktop-dark.png` | 1280 × 800, dark | 4,549px (unchanged) | `aa137f21abe266bd89c50b02d494e6bbfe0686d389fe81a482c551b342b5aa0a` |
+
 ## Reviewed v0.0.7-alpha.5 release snapshots — 29 November 2026
 
 The newly published alpha.5 release adds an announcement and search directory
