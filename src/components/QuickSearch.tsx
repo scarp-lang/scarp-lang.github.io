@@ -1,3 +1,4 @@
+import { searchQueryMaxLength } from "../data/search-query.ts";
 import { searchEntries } from "../data/search.ts";
 import { quickSearchLimit } from "../data/quick-search.ts";
 
@@ -24,7 +25,7 @@ export default function QuickSearch() {
         <form action="/search/" method="get" role="search" className="quick-search-form">
           <label htmlFor="quick-search-input" className="sr-only">Search official Scarp pages</label>
           <input id="quick-search-input" data-quick-input="" type="search" name="q"
-            maxLength={120} autoComplete="off" placeholder="Try install, roadmap, or डाउनलोड"
+            maxLength={searchQueryMaxLength} autoComplete="off" placeholder="Try install, roadmap, or डाउनलोड"
             aria-controls="quick-search-results" />
           <button type="submit">Search all</button>
         </form>
