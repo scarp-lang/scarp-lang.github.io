@@ -1,5 +1,7 @@
 import { searchEntries } from "../data/search.ts";
 import { previewSearch, searchDirectoryHref } from "../data/quick-search.ts";
+import { normalizeSearchQuery } from "../data/search-query.ts";
+import { observeSearchInput } from "./search-input.ts";
 
 /**
  * Progressively enhance the header search link with a native modal dialog.
@@ -37,7 +39,11 @@ export function enhanceQuickSearch(doc: Document, win: Window): void {
     // Never open a misleading partial search if the static page and its index drift.
     if (valid && items.size === searchEntries.length &&
         searchEntries.every(entry => items.has(entry.path))) {
-      const update = (query: string) => {
+      let renderedQuery: string | undefined;
+      const update = (rawQuery: string) => {
+        const query = normalizeSearchQuery(rawQuery);
+        if (renderedQuery === query) return;
+        renderedQuery = query;
         const matches = previewSearch(query);
         const visible = new Set(matches.map(entry => entry.path));
         items.forEach((item, path) => { item.hidden = !visible.has(path); });
@@ -45,7 +51,7 @@ export function enhanceQuickSearch(doc: Document, win: Window): void {
           const item = items.get(entry.path);
           if (item) list.append(item);
         });
-        counter.textContent = query.trim()
+        counter.textContent = query
           ? `${matches.length} ${matches.length === 1 ? "result" : "results"}.`
           : `Top ${matches.length} of ${searchEntries.length} website pages.`;
         empty.hidden = matches.length !== 0;
@@ -64,7 +70,10 @@ export function enhanceQuickSearch(doc: Document, win: Window): void {
       update("");
       trigger?.setAttribute("aria-haspopup", "dialog");
       trigger?.setAttribute("aria-controls", dialog.id);
-      input.addEventListener("input", () => update(input.value));
+      const composition = observeSearchInput(input, () => update(input.value));
+      dialog.addEventListener("cancel", event => {
+        if (composition.isComposing()) event.preventDefault();
+      });
       const restoreFocus = () => {
         if (returnFocus?.isConnected && returnFocus !== doc.body) returnFocus.focus();
         else trigger?.focus();
@@ -85,13 +94,13 @@ export function enhanceQuickSearch(doc: Document, win: Window): void {
       dialog.addEventListener("keydown", event => {
         // Chrome may consume Escape in a nonempty search input to clear it.
         // Closing explicitly gives the dialog predictable keyboard behavior.
-        if (event.key === "Escape" && !event.isComposing) {
+        if (event.defaultPrevented || composition.ownsKey(event)) return;
+        if (event.key === "Escape") {
           event.preventDefault();
           closeDialog();
           return;
         }
-        if (event.defaultPrevented || event.isComposing || event.altKey ||
-            event.ctrlKey || event.metaKey || event.shiftKey) return;
+        if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
         if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
         const links = [...list.querySelectorAll<HTMLAnchorElement>("[data-quick-item]:not([hidden]) a")];
         if (links.length === 0) return;
@@ -118,7 +127,7 @@ export function enhanceQuickSearch(doc: Document, win: Window): void {
   });
 
   doc.addEventListener("keydown", event => {
-    if (event.defaultPrevented || event.isComposing ||
+    if (event.defaultPrevented || event.isComposing || event.keyCode === 229 ||
         event.altKey || event.shiftKey) return;
     const modK = (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k";
     const slash = !event.ctrlKey && !event.metaKey && event.key === "/";

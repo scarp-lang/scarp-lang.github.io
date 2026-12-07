@@ -1,3 +1,4 @@
+import { searchQueryMaxLength } from "../data/search-query.ts";
 import Base from "../layouts/Base.tsx";
 import { searchEntries } from "../data/search.ts";
 
@@ -14,7 +15,7 @@ export default function SearchPage() {
         <form className="site-search-form" action="/search/" method="get" role="search" data-search-form="" hidden>
           <label htmlFor="site-search-input">Search website pages</label>
           <div className="site-search-controls">
-            <input id="site-search-input" data-search-input="" name="q" type="search" maxLength={120} autoComplete="off" aria-controls="site-search-results" aria-describedby="site-search-help" placeholder="Try install, इंस्टॉल, or रोडमैप" />
+            <input id="site-search-input" data-search-input="" name="q" type="search" maxLength={searchQueryMaxLength} autoComplete="off" aria-controls="site-search-results" aria-describedby="site-search-help" placeholder="Try install, इंस्टॉल, or रोडमैप" />
             <button className="button primary" type="submit">Search</button>
             <button className="search-clear" type="button" data-search-clear="" hidden>Clear search</button>
           </div>

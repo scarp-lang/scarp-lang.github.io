@@ -162,3 +162,12 @@ test("alpha.4 release is discoverable in English and Hindi", () => {
     assert(searchEntriesFor(query).some(entry => entry.path === "/news/v007-alpha4-recursion-bigint/"), query);
   }
 });
+
+test("search handoff never emits malformed UTF-16 or cuts a complete emoji", async () => {
+  const { searchDirectoryHref } = await import("../src/data/quick-search.ts");
+  const prefix = "a".repeat(119);
+  assert.equal(searchDirectoryHref(prefix + "😀"), "/search/?q=" + prefix);
+  assert.equal(searchDirectoryHref(prefix.slice(1) + "😀"), "/search/?q=" + prefix.slice(1) + "%F0%9F%98%80");
+  assert.equal(searchDirectoryHref("a\uD800b"), "/search/?q=a%EF%BF%BDb");
+  assert.equal(searchDirectoryHref("a\uDC00"), "/search/?q=a%EF%BF%BD");
+});

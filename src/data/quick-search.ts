@@ -1,3 +1,4 @@
+import { normalizeSearchQuery } from "./search-query.ts";
 import { searchEntriesFor } from "./search.ts";
 
 /** A compact, reviewed subset of the same directory used by /search/. */
@@ -9,6 +10,6 @@ export function previewSearch(query: string) {
 
 /** Preserve the user's query without ever allowing an external destination. */
 export function searchDirectoryHref(query: string): string {
-  const trimmed = query.trim().slice(0, 120);
+  const trimmed = normalizeSearchQuery(query);
   return trimmed ? `/search/?q=${encodeURIComponent(trimmed)}` : "/search/";
 }

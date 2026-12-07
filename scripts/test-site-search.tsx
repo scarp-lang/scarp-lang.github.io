@@ -3,7 +3,7 @@ import test from "node:test";
 import { enhanceSiteSearch } from "../src/scripts/site-search.ts";
 import { searchEntries } from "../src/data/search.ts";
 
-type Options = { key?: string; ctrlKey?: boolean; metaKey?: boolean; altKey?: boolean; shiftKey?: boolean; isComposing?: boolean; defaultPrevented?: boolean };
+type Options = { key?: string; keyCode?: number; ctrlKey?: boolean; metaKey?: boolean; altKey?: boolean; shiftKey?: boolean; isComposing?: boolean; defaultPrevented?: boolean };
 type FakeEvent = Options & { target: FakeElement; preventDefault(): void };
 type Handler = (event: FakeEvent) => void;
 
@@ -77,7 +77,9 @@ class FakeWindow {
     };
   }
   history = {
-    replaceState: (_state: unknown, _title: string, next: string) => {
+    state: { fixture: true },
+    replaceState: (state: unknown, _title: string, next: string) => {
+      assert.equal(state, this.history.state);
       this.replaces.push(next);
       this.url = new URL(next, this.url);
     },
@@ -188,4 +190,47 @@ test("incomplete directory keeps static results and form hidden", () => {
   assert.equal(s.form.hidden, true);
   assert(s.list.items.every(item => !item.hidden));
   assert.equal(s.win.replaces.length, 0);
+});
+
+test("Hindi composition publishes only committed text, including one URL write", () => {
+  const s = setup("https://scarp-lang.github.io/search/?q=help&from=docs#anchor");
+  s.enhance();
+  const status = s.status.textContent;
+  const visible = s.list.items.filter(x => !x.hidden);
+  s.input.emit("compositionstart");
+  s.input.value = "डाउ";
+  s.input.emit("input", { isComposing: true });
+  assert.equal(s.input.emit("keydown", { key: "Escape" }), false);
+  assert.equal(s.input.value, "डाउ");
+  assert.equal(s.form.emit("submit"), true);
+  assert.equal(s.status.textContent, status);
+  assert.deepEqual(s.list.items.filter(x => !x.hidden), visible);
+  assert.equal(s.win.url.searchParams.get("q"), "help");
+  assert.equal(s.win.replaces.length, 0);
+
+  s.input.value = "डाउनलोड";
+  s.input.emit("compositionend");
+  s.input.emit("input");
+  assert.equal(s.win.replaces.length, 1);
+  assert.equal(s.win.url.searchParams.get("q"), "डाउनलोड");
+  assert.equal(s.win.url.searchParams.get("from"), "docs");
+  assert.equal(s.win.url.hash, "#anchor");
+  assert.equal(s.status.textContent, "1 result.");
+  assert.deepEqual(s.list.items.filter(x => !x.hidden).map(x => x.dataset.searchPath), ["/downloads/"]);
+
+  s.input.value = "ignore interim input";
+  s.input.emit("input", { isComposing: true });
+  assert.equal(s.input.emit("keydown", { key: "Escape", isComposing: true }), false);
+  assert.equal(s.input.emit("keydown", { key: "Escape", keyCode: 229 }), false);
+  assert.equal(s.status.textContent, "1 result.");
+});
+
+test("directory filtering still works if browser history cannot be written", () => {
+  const s = setup();
+  s.win.history.replaceState = () => { throw new DOMException("Rate limit", "SecurityError"); };
+  s.enhance();
+  s.input.value = "roadmap";
+  s.input.emit("input");
+  assert.equal(s.win.url.search, "");
+  assert.equal(s.list.items.find(x => !x.hidden)?.dataset.searchPath, "/roadmap/");
 });
