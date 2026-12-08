@@ -338,6 +338,78 @@ test("example tabs select panels with arrow and Home/End keys", async () => {
   });
 });
 
+for (const route of ["/", "/downloads/"] as const) {
+  const isCode = route === "/";
+  test(`pending ${isCode ? "code" : "checksum"} copy keeps keyboard focus and allows a retry`, async () => {
+    await inPage(isCode ? "copy-keyboard-code" : "copy-keyboard-checksum",
+      { viewport: { width: 1280, height: 800 } }, async page => {
+        // Exercise the production copy controls, but let the test decide
+        // when the browser's asynchronous permission/write request settles.
+        await page.addInitScript(() => {
+          const writes: string[] = [];
+          Object.defineProperty(navigator, "clipboard", {
+            value: {
+              writeText(text: string) {
+                writes.push(text);
+                document.documentElement.dataset.testClipboardWrites = JSON.stringify(writes);
+                return new Promise<void>((resolve, reject) => {
+                  document.addEventListener("test-clipboard-finish", event => {
+                    if ((event as CustomEvent<boolean>).detail) resolve();
+                    else reject(new Error("Clipboard permission denied"));
+                  }, { once: true });
+                });
+              },
+            },
+          });
+        });
+        await page.goto(origin + route, { waitUntil: "networkidle" });
+        if (!isCode) await page.getByText("Archive checksum", { exact: true }).first().click();
+        const button = page.locator(isCode
+          ? ".copy-button[data-copy]:visible"
+          : ".checksum-copy[data-copy]:visible").first();
+        const originalLabel = await button.getAttribute("aria-label");
+        assert(originalLabel, "Copy control has an accessible label");
+        const text = await button.evaluate((element, code) => code
+          ? element.closest(".code-block")?.querySelector("code")?.textContent
+          : (element as HTMLButtonElement).dataset.copyText, isCode);
+        assert(text, "Original clipboard text");
+        const writes = () => page.locator("html").getAttribute("data-test-clipboard-writes");
+        const focused = () => button.evaluate(element => element === document.activeElement);
+        const finish = (success: boolean) => page.evaluate(detail => {
+          document.dispatchEvent(new CustomEvent("test-clipboard-finish", { detail }));
+        }, success);
+
+        await button.focus();
+        await page.keyboard.press("Enter");
+        assert.equal(await writes(), JSON.stringify([text]));
+        assert.equal(await focused(), true, "Pending write must not blur the pressed control");
+        assert.equal(await button.getAttribute("aria-disabled"), "true");
+        assert.equal(await button.getAttribute("disabled"), null);
+        await page.keyboard.press("Enter");
+        await page.keyboard.press("Space");
+        await button.evaluate(element => (element as HTMLButtonElement).click());
+        assert.equal(await writes(), JSON.stringify([text]), "Pending gestures cannot duplicate writes");
+
+        await finish(false);
+        assert.equal(await button.getAttribute("aria-disabled"), null);
+        assert.equal(await focused(), true);
+        assert.match((await page.locator("[data-announcement]").textContent()) ?? "", /Could not copy/);
+        assert.equal(await button.getAttribute("aria-label"), originalLabel + " — failed");
+
+        await page.keyboard.press("Space");
+        assert.equal(await writes(), JSON.stringify([text, text]));
+        await finish(true);
+        assert.equal(await button.getAttribute("aria-disabled"), null);
+        assert.equal(await focused(), true);
+        assert.equal(await button.getAttribute("aria-label"), originalLabel + " — copied");
+        assert.equal(await page.locator("[data-announcement]").textContent(),
+          isCode ? "Code copied to clipboard." : "SHA-256 checksum copied to clipboard.");
+        await page.waitForFunction(label =>
+          document.activeElement?.getAttribute("aria-label") === label, originalLabel);
+      });
+  });
+}
+
 test("with JavaScript disabled examples, directory, and links remain usable", async () => {
   await inPage("no-javascript", { viewport: { width: 390, height: 844 }, javaScriptEnabled: false }, async page => {
     await page.goto(origin + "/", { waitUntil: "domcontentloaded" });
