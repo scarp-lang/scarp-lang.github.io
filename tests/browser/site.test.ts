@@ -476,6 +476,60 @@ test("theme preference survives navigation and reload, and has an accessible tog
 });
 
 
+test("open tabs sync theme choices and resume following their system after a clear", async () => {
+  await inPage("theme-tab-sync", { colorScheme: "light" }, async page => {
+    const second = await page.context().newPage();
+    await Promise.all([page.goto(origin + "/"), second.goto(origin + "/downloads/")]);
+    const toggle = page.locator("[data-theme-toggle]");
+    const appearance = second.locator("html");
+    const color = second.locator('meta[name="theme-color"]');
+    await appearance.waitFor({ state: "attached" });
+    await second.locator("[data-theme-toggle]").waitFor();
+    assert.equal(await appearance.getAttribute("data-theme"), "light");
+
+    // This changes localStorage in one tab and produces a real storage event in the other.
+    await toggle.click();
+    await second.locator('html[data-theme="dark"]').waitFor();
+    assert.equal(await color.getAttribute("content"), "#0d1625");
+    assert.equal(await second.locator("[data-theme-toggle]").getAttribute("aria-label"), "Switch to light theme");
+
+    await page.evaluate(() => localStorage.clear());
+    await second.locator('html[data-theme="light"]').waitFor();
+    assert.equal(await color.getAttribute("content"), "#f9fbfd");
+    await second.emulateMedia({ colorScheme: "dark" });
+    await second.locator('html[data-theme="dark"]').waitFor();
+    assert.equal(await color.getAttribute("content"), "#0d1625");
+    assert.equal(await second.evaluate(() => localStorage.getItem("scarp-theme")), null);
+  });
+});
+
+test("denied storage does not undo a user theme choice on system changes", async () => {
+  await inPage("theme-blocked-storage", { colorScheme: "light" }, async page => {
+    await page.addInitScript(() => {
+      Object.defineProperty(window, "localStorage", {
+        get() { throw new DOMException("Storage unavailable", "SecurityError"); },
+      });
+    });
+    await page.goto(origin + "/");
+    await page.locator("[data-theme-toggle]").click();
+    const appearance = page.locator("html");
+    assert.equal(await appearance.getAttribute("data-theme"), "dark");
+    for (const scheme of ["dark", "light"] as const) {
+      await page.evaluate(() => {
+        const media = matchMedia("(prefers-color-scheme: dark)");
+        const state = window as Window & { scarpMediaChanged?: boolean };
+        state.scarpMediaChanged = false;
+        media.addEventListener("change", () => { state.scarpMediaChanged = true; }, { once: true });
+      });
+      await page.emulateMedia({ colorScheme: scheme });
+      await page.waitForFunction(() => (window as Window & { scarpMediaChanged?: boolean }).scarpMediaChanged === true);
+    }
+    assert.equal(await appearance.getAttribute("data-theme"), "dark");
+    assert.equal(await page.locator('meta[name="theme-color"]').getAttribute("content"), "#0d1625");
+  });
+});
+
+
 /**
  * Decode both checked-in baseline and current Chromium PNGs in the browser's
  * own canvas, then count materially different pixels. This intentionally

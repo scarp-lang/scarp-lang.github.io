@@ -4,6 +4,7 @@ import QuickSearch from "../components/QuickSearch.tsx";
 import { navigation, project } from "../data/project.ts";
 import { websiteStructuredData } from "../lib/structured-data.ts";
 import { initializeTheme } from "../scripts/theme-init.ts";
+import { themeColors, themeStorageKey } from "../scripts/theme.ts";
 import { SiteContext } from "../site/context.ts";
 
 export interface BaseProps {
@@ -24,7 +25,7 @@ export default function Base({
   const pageTitle = title === "Home"
     ? "Scarp — Build Beyond Boundaries"
     : `${title} · Scarp Programming Language`;
-  const themeBootstrap = `(${initializeTheme.toString()})();`;
+  const themeBootstrap = `(${initializeTheme.toString()})(${JSON.stringify(themeStorageKey)},${JSON.stringify(themeColors)});`;
   return (
     <html lang="en">
       <head>
@@ -40,7 +41,7 @@ export default function Base({
         {noindex && <meta name="robots" content="noindex" />}
         <link rel="canonical" href={canonical} />
         <link rel="icon" type="image/png" sizes="64x64" href="/brand/scarp-favicon.png" />
-        <meta name="theme-color" content="#f7f9fc" />
+        <meta name="theme-color" content={themeColors.light} />
         <meta property="og:type" content="website" />
         <meta
           property="og:title"
