@@ -13,6 +13,11 @@ export const project = {
   contact: 'scarplang@gmail.com',
 } as const;
 
+export const scarpAiData = {
+  organization: 'https://huggingface.co/ScarpLang',
+  dataset: 'https://huggingface.co/datasets/ScarpLang/scarp-ai-data',
+} as const;
+
 export const sourceUrl = (path: string) => `${project.repo}/blob/${project.source}/${path}`;
 export const verification = `${project.repo}/blob/${project.evidenceSource}/docs/releases/v0.0.5-alpha.1-validation.md`;
 

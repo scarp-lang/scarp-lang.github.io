@@ -1,4 +1,4 @@
-import { project } from "../data/project.ts";
+import { project, scarpAiData } from "../data/project.ts";
 
 /**
  * Structured metadata describes the public website, not unshipped language
@@ -23,6 +23,7 @@ export function websiteStructuredData(
           "@type": "Organization",
           name: "Scarp Programming Language",
           url: "https://github.com/scarp-lang",
+          sameAs: [scarpAiData.organization],
         },
       },
       {

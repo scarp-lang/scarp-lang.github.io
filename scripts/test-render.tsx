@@ -689,3 +689,18 @@ test('current release entry points link the current and historical articles and 
   assert(html.includes('scarp native-object'));
   assert(html.includes('scarp exec'));
 });
+
+test('AI data links distinguish the official Hugging Face organization and dataset', () => {
+  const ai = findPage('/ai/');
+  const ecosystem = findPage('/ecosystem/');
+  assert(ai && ecosystem);
+
+  const html = renderPage(ai, developmentAssets);
+  assert(html.includes('<h2 id="ai-data">Scarp AI Data</h2>'));
+  assert(html.includes('<a href="https://huggingface.co/ScarpLang">official ScarpLang organization on Hugging Face</a>'));
+  assert(html.includes('<a href="https://huggingface.co/datasets/ScarpLang/scarp-ai-data">Scarp AI Data dataset card</a>'));
+  assert(html.includes('validation status, and terms of use'));
+  assert.equal(html.split('href="https://huggingface.co/ScarpLang"').length, 2);
+  assert.equal(html.split('href="https://huggingface.co/datasets/ScarpLang/scarp-ai-data"').length, 2);
+  assert(renderPage(ecosystem, developmentAssets).includes('href="/ai/#ai-data"'));
+});

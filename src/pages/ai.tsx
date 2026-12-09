@@ -1,4 +1,5 @@
 import Article from "../layouts/Article.tsx";
+import { scarpAiData } from "../data/project.ts";
 import { publishedCompiler } from "../data/releases.ts";
 
 export default function ArticlePage() {
@@ -6,7 +7,7 @@ export default function ArticlePage() {
     <Article
       title={"A numerical foundation. An AI ambition."}
       description={
-        "Where Scarp’s AI development direction stands today, and what still needs to be built."
+        "Explore Scarp's experimental numerical tooling, its AI development roadmap, and the official Scarp AI Data resources."
       }
       eyebrow={"AI development"}
     >
@@ -69,6 +70,13 @@ export default function ArticlePage() {
         The older v0.0.5-alpha.1 numerical primitives provided explicit gradients,
         not a general differentiation engine. Alpha.5 now adds bounded automatic
         differentiation for supported scalar and tensor expressions.
+      </p>
+      <h2 id="ai-data">Scarp AI Data</h2>
+      <p>
+        Visit the{" "}
+        <a href={scarpAiData.organization}>official ScarpLang organization on Hugging Face</a>{" "}
+        or open the <a href={scarpAiData.dataset}>Scarp AI Data dataset card</a>.
+        Check the card for the current contents, validation status, and terms of use.
       </p>
       <h2 id={"future-milestones"}>Future milestones</h2>
       <p>

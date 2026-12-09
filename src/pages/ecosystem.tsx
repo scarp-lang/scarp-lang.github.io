@@ -58,6 +58,7 @@ export default function EcosystemPage() {
           <li><strong>Learn:</strong> Read the <a href="https://scarp-lang.github.io/scarp-docs/">official docs</a> or browse the <a href="https://scarp-lang.github.io/scarp-by-example/">example lessons</a>.</li>
           <li><strong>Experiment:</strong> Open the <a href="https://scarp-lang.github.io/scarp-playground/">browser playground</a> or <a href="/downloads/">download a compiler release</a> for local use.</li>
           <li><strong>Build your workflow:</strong> Explore the <a href="https://github.com/scarp-lang/scarp-vscode">VS Code extension</a> and check compatibility with your installed compiler.</li>
+          <li><strong>Explore AI data:</strong> Find the <a href="/ai/#ai-data">Scarp AI Data resources</a> and check the current dataset status.</li>
           <li><strong>Contribute:</strong> Read the <a href="/contribute/">contribution guide</a> or <a href="/support/">report a problem</a> with a reproducible example.</li>
         </ol>
         <p className="small muted">The homepage examples and downloads use a separately verified compiler v0.0.5-alpha.1 baseline. Newer project prereleases listed above do not automatically update that baseline.</p>

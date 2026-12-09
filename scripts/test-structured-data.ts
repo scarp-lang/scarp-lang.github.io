@@ -18,6 +18,8 @@ test("website and page schema use canonical URLs and truthful project identity",
   assert.equal(site["@id"], origin + "/#website");
   assert.equal(site.url, origin + "/");
   assert.equal(site.publisher.url, "https://github.com/scarp-lang");
+  assert.equal(site.publisher["@type"], "Organization");
+  assert.deepEqual(site.publisher.sameAs, ["https://huggingface.co/ScarpLang"]);
   assert.equal(page["@type"], "WebPage");
   assert.equal(page["@id"], origin + "/downloads/#webpage");
   assert.equal(page.url, origin + "/downloads/");
