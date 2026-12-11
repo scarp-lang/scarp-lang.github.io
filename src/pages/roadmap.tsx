@@ -74,6 +74,8 @@ export default function ArticlePage() {
         A narrow Linux x86-64 ELF64 executable backend handles bounded pure scalar
         programs only. These capabilities are experimental, not a full scientific
         or cross-platform native compilation toolchain.</p>
+      <h2 id="published-v008-alpha2">Published v0.0.8-alpha.2 · correctness and numerical edge cases</h2>
+      <p>See <a href="/news/v008-alpha2-compiler-correctness/">the current release overview</a> for project lookup behavior, small-value rounding and type complexity diagnostics.</p>
       <h2 id="published-v008-alpha1">Published v0.0.8-alpha.1 · collection access and runtime</h2>
       <p>The <a href="/news/v008-alpha1-collections-runtime/">v0.0.8-alpha.1 release</a> introduces MapKey constraints,
         Option-returning collection lookups, extended tensor differentiation and improved runtime accounting.

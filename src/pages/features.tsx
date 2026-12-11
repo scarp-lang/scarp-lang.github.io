@@ -89,7 +89,7 @@ export default function FeaturesPage() {
           They do not add a native compilation CLI or a training framework.
         </p>
         <h2>Published v0.0.8-alpha.1 additions</h2>
-        <p>MapKey constraints, Option-returning collection access and extended tensor differentiation are covered in <a href="/news/v008-alpha1-collections-runtime/">the current release overview</a>.</p>
+        <p>MapKey constraints, Option-returning collection access and extended tensor differentiation are covered in <a href="/news/v008-alpha1-collections-runtime/">the v0.0.8-alpha.1 release overview</a>.</p>
         <h2>Published v0.0.7-alpha.5 additions</h2>
         <p>Shaped tensors now support broadcasting, batched matrix multiplication and reductions. Bounded reverse-mode differentiation, SGD/Adam/AdamW and source-visible fixed-width signed/unsigned integers up to 128 bits are included. An experimental Linux x86-64 ELF64 executable backend accepts a restricted pure scalar subset; tensor programs still use the interpreter. See <a href="/news/v007-alpha5-tensors-native/">the release overview</a> for evidence and limits.</p>
         <h2>Know the boundaries</h2>

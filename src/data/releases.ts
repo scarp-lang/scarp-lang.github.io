@@ -1,19 +1,19 @@
 /**
  * Published release snapshot reviewed against the official GitHub release
- * and tag on 2 December 2026. Not an automatically updated feed.
+ * and tag on 10 December 2026. Not an automatically updated feed.
  * The website example baseline remains separately pinned in project.ts.
  */
 import { project } from "./project.ts";
 
-const releaseVersion = "0.0.8-alpha.1" as const;
+const releaseVersion = "0.0.8-alpha.2" as const;
 const releaseTag = `v${releaseVersion}` as const;
 
 export const publishedCompiler = {
   version: releaseVersion,
   tag: releaseTag,
-  publishedAt: "2026-12-01T15:44:11Z",
-  reviewed: "2026-12-02",
-  sourceCommit: "1fb543716cdac3ecf99d271a071c3129cfc6ab86",
+  publishedAt: "2026-12-10T11:40:09Z",
+  reviewed: "2026-12-10",
+  sourceCommit: "65dd873ef80347ca31b29b2e0e7b3d798337a568",
   release: `${project.repo}/releases/tag/${releaseTag}`,
   status: "experimental-prerelease",
 } as const;
@@ -24,21 +24,21 @@ export const publishedDownloads = [
     platform: "windows",
     architecture: "x64 · MSVC",
     file: `scarp-${releaseVersion}-x86_64-pc-windows-msvc.zip`,
-    hash: "8874c36065f438b5d2dd0edd332f1df29eb13b055bfa968786e620e19575b9f7",
+    hash: "3e464b80a48d366b22104d13e562be3300fd6712299c83f73d6cb88332031cb2",
   },
   {
     name: "Linux",
     platform: "linux",
     architecture: "x64 · GNU",
     file: `scarp-${releaseVersion}-x86_64-unknown-linux-gnu.tar.gz`,
-    hash: "9d13fa9c2393d477d8d0dc6093ef9ecc6255402f74486a201ebf3b87f3b16661",
+    hash: "0eb7f04b2589792e0cf10490b0d01f2286599f6e0099d647b5fc0b4943c23d71",
   },
   {
     name: "macOS",
     platform: "macos",
     architecture: "ARM64 · Apple Silicon",
     file: `scarp-${releaseVersion}-aarch64-apple-darwin.tar.gz`,
-    hash: "900900187f7430c2fa46a1f26f9198c0b874084e8aa621bdbaad971ee9792284",
+    hash: "d5103d317ca5d9ebb96a7bb569d2365e33066e267d683b008cb506521460d806",
   },
 ] as const;
 
