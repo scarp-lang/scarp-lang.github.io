@@ -6,9 +6,9 @@ import { project } from "../src/data/project.ts";
 import { publishedCompiler } from "../src/data/releases.ts";
 import { exampleCompatibility } from "../src/data/compatibility.ts";
 
-test("CLI migration milestones are pinned to eighteen published prereleases", () => {
+test("CLI migration milestones are pinned to nineteen published prereleases", () => {
   assert.deepEqual(cliMilestones.map(item => item.tag), [
-    project.tag, "v0.0.5-alpha.2", "v0.0.5-alpha.3", "v0.0.5-alpha.4", "v0.0.5-alpha.5", "v0.0.6-alpha.1", "v0.0.6-alpha.2", "v0.0.6-alpha.4", "v0.0.6-alpha.17", "v0.0.6-alpha.18", "v0.0.6-alpha.19", "v0.0.6-alpha.20", "v0.0.7-alpha.1", "v0.0.7-alpha.2", "v0.0.7-alpha.3", "v0.0.7-alpha.4", "v0.0.7-alpha.5", publishedCompiler.tag,
+    project.tag, "v0.0.5-alpha.2", "v0.0.5-alpha.3", "v0.0.5-alpha.4", "v0.0.5-alpha.5", "v0.0.6-alpha.1", "v0.0.6-alpha.2", "v0.0.6-alpha.4", "v0.0.6-alpha.17", "v0.0.6-alpha.18", "v0.0.6-alpha.19", "v0.0.6-alpha.20", "v0.0.7-alpha.1", "v0.0.7-alpha.2", "v0.0.7-alpha.3", "v0.0.7-alpha.4", "v0.0.7-alpha.5", "v0.0.8-alpha.1", publishedCompiler.tag,
   ]);
   assert.equal(new Set(cliMilestones.map(item => item.tag)).size, cliMilestones.length);
   for (const item of cliMilestones) {
@@ -23,8 +23,10 @@ test("CLI migration milestones are pinned to eighteen published prereleases", ()
   assert.equal(cliMilestones[9]?.sourceCommit, "84d8de05968a488773e7c5b6eda1376d8957553c");
   assert.equal(cliMilestones[10]?.sourceCommit, "e534e73a81c9500e3aef9f3d51cafa0bc7bbcf75");
   assert.equal(cliMilestones[16]?.sourceCommit, "e36ad4164244742bdfea65465783e274686dacda");
-  assert.equal(cliMilestones[17]?.sourceCommit, publishedCompiler.sourceCommit);
+  assert.equal(cliMilestones[17]?.sourceCommit, "1fb543716cdac3ecf99d271a071c3129cfc6ab86");
   assert.match(cliMilestones[17].additional, /MapKey/);
+  assert.equal(cliMilestones[18]?.sourceCommit, publishedCompiler.sourceCommit);
+  assert.match(cliMilestones[18].additional, /manifest errors/);
   assert.equal(cliMilestones[12]?.sourceCommit, "996bd5b83c8cb26e98637563729f67bdacc61cd4");
   assert.equal(cliMilestones[13]?.sourceCommit, "638dc4c227f34f1c660be66834bcc0cbdb22dec8");
   assert.match(cliMilestones[13].additional, /native-object/);
@@ -58,7 +60,7 @@ test("migration guidance preserves the runtime/static distinction", () => {
   assert.equal(cliMilestones[8]?.tag, "v0.0.6-alpha.17");
   assert.equal(cliMilestones[9]?.tag, "v0.0.6-alpha.18");
   assert.equal(cliMilestones[10]?.tag, "v0.0.6-alpha.19");
-  assert.equal(cliMilestones[17]?.tag, publishedCompiler.tag);
+  assert.equal(cliMilestones[18]?.tag, publishedCompiler.tag);
   assert(cliMilestones[11]?.additional.includes("declarative scarp.project v2"));
   assert.equal(cliMilestones[10]?.execution, "scarp exec");
   assert(cliMilestones[10]?.inspection.includes("PROJECT_DIRECTORY"));

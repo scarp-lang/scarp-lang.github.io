@@ -151,6 +151,12 @@ test("alpha.5 tensor release is discoverable in English and Hindi", () => {
   }
 });
 
+test("v0.0.8-alpha.2 correctness release is discoverable in English and Hindi", () => {
+  for (const query of ["v0.0.8-alpha.2", "sample_cumulative_area", "nominal type complexity", "नमूना क्षेत्रफल", "प्रकार जटिलता"]) {
+    assert(searchEntriesFor(query).some(entry => entry.path === "/news/v008-alpha2-compiler-correctness/"), query);
+  }
+});
+
 test("v0.0.8-alpha.1 collection release is discoverable in English and Hindi", () => {
   for (const query of ["MapKey", "map_get", "array_get", "list_get", "vector-Jacobian product", "मैप कुंजी", "टेंसर अवकलन"]) {
     assert(searchEntriesFor(query).some(entry => entry.path === "/news/v008-alpha1-collections-runtime/"), query);

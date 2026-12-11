@@ -624,6 +624,7 @@ test('alpha.14 announcement, tagged source and search/feed discovery', async () 
 
 test('recent release articles remain source-pinned and discoverable', async () => {
   const articles = [
+    { path: '/news/v008-alpha2-compiler-correctness/', date: '2026-12-10', source: '65dd873ef80347ca31b29b2e0e7b3d798337a568', tokens: ['v0.0.8-alpha.2', 'project manifest', 'sample_cumulative_area', 'Median', 'quantile', 'complexity limit', 'Apple Silicon'] },
     { path: '/news/v008-alpha1-collections-runtime/', date: '2026-12-01', source: '1fb543716cdac3ecf99d271a071c3129cfc6ab86', tokens: ['v0.0.8-alpha.1', 'MapKey', 'map_get', 'array_get', 'list_get', 'vector-Jacobian', 'scarp exec'] },
     { path: '/news/v007-alpha5-tensors-native/', date: '2026-11-29', source: 'e36ad4164244742bdfea65465783e274686dacda', tokens: ['v0.0.7-alpha.5', 'broadcasting', 'AdamW', 'Integral', 'SCBIGV01', 'ELF64', 'scarp exec'] },
     { path: '/news/v007-alpha4-recursion-bigint/', date: '2026-11-28', source: 'e620bdcb512fbe909b08f1b4cc625865e4cdf339', tokens: ['v0.0.7-alpha.4', 'mutual recursion', '32 integer or Boolean leaves', 'scarp bigint', 'ELF64', 'scarp exec'] },
