@@ -58,7 +58,30 @@ export function enhanceCodeExplorer(explorer: HTMLElement): void {
       activate(next, true);
     });
   });
-  activate(0);
+  const view = explorer.ownerDocument.defaultView;
+  const selectFragment = () => {
+    const hash = view?.location.hash;
+    if (!hash || hash === "#") return false;
+    let id: string;
+    try {
+      id = decodeURIComponent(hash.slice(1));
+    } catch {
+      return false;
+    }
+    const target = explorer.ownerDocument.getElementById(id);
+    if (!target) return false;
+    const index = panels.findIndex(panel => panel.contains(target));
+    const panel = panels[index];
+    if (!panel) return false;
+
+    activate(index);
+    // The heading is hidden in tab mode; scroll to the visible panel.
+    panel.scrollIntoView();
+    return true;
+  };
+
   explorer.classList.add("is-enhanced");
   tablist.hidden = false;
+  if (!selectFragment()) activate(0);
+  view?.addEventListener("hashchange", selectFragment);
 }
