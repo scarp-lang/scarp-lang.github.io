@@ -11,6 +11,8 @@ class FakeElement {
   hidden = false;
   tabIndex = 0;
   focusCount = 0;
+  scrollCount = 0;
+  children: FakeElement[] = [];
   dataset: Record<string, string> = {};
   private attributes = new Map<string, string>();
   private handlers = new Map<string, Handler[]>();
@@ -33,8 +35,24 @@ class FakeElement {
     return prevented;
   }
   focus() { this.focusCount++; }
+  scrollIntoView() { this.scrollCount++; }
+  contains(target: FakeElement) {
+    return this === target || this.children.includes(target);
+  }
+}
+class FakeDocument {
+  readonly elements = new Map<string, FakeElement>();
+  readonly defaultView = new FakeElement();
+  constructor() {
+    Object.assign(this.defaultView, { location: { hash: "" } });
+  }
+  getElementById(id: string) { return this.elements.get(id); }
+  setHash(hash: string) {
+    Object.assign(this.defaultView, { location: { hash } });
+  }
 }
 class FakeExplorer extends FakeElement {
+  ownerDocument = new FakeDocument();
   tablist: FakeElement | null = new FakeElement();
   tabs: FakeElement[] = [];
   panels: FakeElement[] = [];
@@ -57,6 +75,12 @@ function setup() {
     panel.id = "example-" + id;
     panel.dataset.panel = id;
     panel.setAttribute("aria-labelledby", "heading-" + id);
+    const heading = new FakeElement();
+    heading.id = "heading-" + id;
+    panel.children.push(heading);
+    for (const element of [tab, panel, heading]) {
+      explorer.ownerDocument.elements.set(element.id, element);
+    }
     explorer.tabs.push(tab);
     explorer.panels.push(panel);
   }
@@ -133,5 +157,39 @@ test("malformed, duplicate, or incomplete tab lists keep every panel visible", (
     assert.equal(explorer.tablist?.hidden ?? true, true, kind);
     assert(explorer.panels.every(panel => !panel.hidden), kind);
     assert(explorer.tabs.every(tab => tab.getAttribute("role") === null), kind);
+  }
+});
+
+test("initial panel fragments select the example and scroll without stealing focus", () => {
+  const explorer = setup();
+  explorer.ownerDocument.setHash("#example-functions");
+  enhance(explorer);
+  assert.deepEqual(explorer.panels.map(panel => panel.hidden), [true, false, true]);
+  assert.deepEqual(explorer.tabs.map(tab => tab.tabIndex), [-1, 0, -1]);
+  assert.equal(explorer.panels[1]?.scrollCount, 1);
+  assert(explorer.tabs.every(tab => tab.focusCount === 0));
+});
+
+test("hash navigation includes decoded descendants without forcing focus", () => {
+  const explorer = setup();
+  enhance(explorer);
+  explorer.ownerDocument.setHash("#heading-%6eumerics");
+  explorer.ownerDocument.defaultView.emit("hashchange");
+  assert.deepEqual(explorer.panels.map(panel => panel.hidden), [true, true, false]);
+  assert.equal(explorer.panels[2]?.scrollCount, 1);
+  assert(explorer.tabs.every(tab => tab.focusCount === 0));
+  explorer.ownerDocument.setHash("#example-hello");
+  explorer.ownerDocument.defaultView.emit("hashchange");
+  assert.deepEqual(explorer.panels.map(panel => panel.hidden), [false, true, true]);
+});
+
+test("unknown and malformed fragments do not reset the selected example", () => {
+  const explorer = setup();
+  enhance(explorer);
+  explorer.tabs[2]?.emit("click");
+  for (const hash of ["#outside", "#%ZZ", ""]) {
+    explorer.ownerDocument.setHash(hash);
+    explorer.ownerDocument.defaultView.emit("hashchange");
+    assert.deepEqual(explorer.panels.map(panel => panel.hidden), [true, true, false]);
   }
 });
