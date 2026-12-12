@@ -58,14 +58,14 @@ test("select newest published prerelease by publication timestamp, not API array
   }
 });
 
-test("v0.0.8-alpha.1 published archive metadata resolves each permanent download", () => {
-  const version = "v0.0.8-alpha.1";
+test("v0.0.8-alpha.2 published archive metadata resolves each permanent download", () => {
+  const version = "v0.0.8-alpha.2";
   const archives = [
-    { ...asset("windows", version), size: 2133770 },
-    { ...asset("linux", version), size: 2076626 },
-    { ...asset("macos", version), size: 1912212 },
+    { ...asset("windows", version), size: 2158636 },
+    { ...asset("linux", version), size: 2103947 },
+    { ...asset("macos", version), size: 1934176 },
   ];
-  const current = published(version, "2026-12-01T15:44:11Z", archives);
+  const current = published(version, "2026-12-10T11:40:09Z", archives);
   for (const platform of Object.keys(latestDownloadPlatforms) as Array<keyof typeof latestDownloadPlatforms>) {
     const expected = asset(platform, version);
     assert.deepEqual(selectLatestDownload([newer, current], platform), {
