@@ -1,7 +1,7 @@
 import { useContext, type ReactNode } from "react";
 import Brand from "../components/Brand.tsx";
 import QuickSearch from "../components/QuickSearch.tsx";
-import { huggingFace, navigation, project } from "../data/project.ts";
+import { navigation, project } from "../data/project.ts";
 import { websiteStructuredData } from "../lib/structured-data.ts";
 import { initializeTheme } from "../scripts/theme-init.ts";
 import { SiteContext } from "../site/context.ts";
@@ -164,7 +164,6 @@ export default function Base({
               <h2>Stay in the loop</h2>
               <a href="/news/">Project news</a>
               <a href="/feed.xml">RSS feed ↗</a>
-              <a href={huggingFace.profile}>ScarpLang on Hugging Face ↗</a>
               <a href="/support/">Get support</a>
               <a href={`mailto:${project.contact}`}>Contact ↗</a>
               <a href={project.docs + "hi/"} lang="hi">
