@@ -1,4 +1,5 @@
 import Article from "../layouts/Article.tsx";
+import { huggingFace } from "../data/project.ts";
 import { publishedCompiler } from "../data/releases.ts";
 
 export default function ArticlePage() {
@@ -59,6 +60,16 @@ export default function ArticlePage() {
         reshaping, reductions, bounded reverse-mode automatic differentiation and SGD/Adam/AdamW
         training updates. See <a href="/news/v007-alpha5-tensors-native/">the release evidence and limits</a>.
         This is not a GPU implementation, unrestricted autodiff graph or mature framework.</p>
+      <h2 id="scarp-ai-data">Scarp AI Data on Hugging Face</h2>
+      <p>
+        The <a href={huggingFace.dataset}>Scarp AI Data dataset card on Hugging Face</a>{" "}
+        describes compiler-pinned programming tasks, reference solutions, and
+        executable checks. The project is under development; a training
+        dataset has not been published.
+      </p>
+      <p>
+        Visit the <a href={huggingFace.profile}>ScarpLang profile on Hugging Face</a>.
+      </p>
       <h2 id={"what-that-enables"}>What that enables</h2>
       <p>
         You can explore small numerical programs, combine operations inside

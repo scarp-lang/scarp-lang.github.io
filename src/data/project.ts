@@ -37,8 +37,14 @@ export const downloads = [
 ] as const;
 export const downloadUrl = (file: string) => `${project.repo}/releases/download/${project.tag}/${file}`;
 
+export const huggingFace = {
+  profile: 'https://huggingface.co/ScarpLang',
+  dataset: 'https://huggingface.co/datasets/ScarpLang/scarp-ai-data',
+} as const;
+
 export const socials = [
   ['GitHub', 'Source, issues & releases', 'https://github.com/scarp-lang'],
+  ['Hugging Face', 'ScarpLang profile', huggingFace.profile],
   ['X', '@ScarpLang', 'https://x.com/ScarpLang'],
   ['YouTube', '@ScarpLang', 'https://www.youtube.com/@ScarpLang'],
   ['Instagram', '@scarplang', 'https://www.instagram.com/scarplang/'],
