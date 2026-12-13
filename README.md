@@ -41,7 +41,9 @@ npm run preview
 
 `npm run check` runs the support and rendering tests, both strict TypeScript
 projects, the production build, and generated-site validation. `preview` serves
-that built output. The build uses the tsx loader through `node --import tsx`.
+that built output on this computer (`127.0.0.1`) by default. To preview from
+another device on a trusted network, explicitly run
+`npm exec -- vite preview --host 0.0.0.0` and stop the server when done.
 Node-only validation tools use native type stripping; type checking runs
 separately because stripping does not validate types.
 

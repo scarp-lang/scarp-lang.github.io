@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "vite",
     "build": "node --import tsx scripts/build.ts",
-    "preview": "vite preview --host 0.0.0.0",
+    "preview": "vite preview --host 127.0.0.1",
     "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.tools.json",
     "check:site": "node --experimental-strip-types scripts/check-site.ts",
     "test:nav": "node --import tsx --test scripts/test-mobile-navigation.tsx",
