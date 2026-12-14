@@ -104,3 +104,45 @@ test("an unrelated media type containing text/html is rejected", async () => {
   });
   await assert.rejects(() => probeDeployment(sha, tag, mocked(routes)), /unexpected content type/);
 });
+
+
+test("HTML requests overlap only after provenance and release metadata pass", async () => {
+  const { fetcher: fixtureFetcher, seen } = mocked(validRoutes());
+  let unblock!: () => void;
+  const htmlGate = new Promise<void>(resolve => { unblock = resolve; });
+  let allStarted!: () => void;
+  const allHtmlStarted = new Promise<void>(resolve => { allStarted = resolve; });
+  let htmlRequests = 0;
+  const fetcher: typeof fetch = async (input, init) => {
+    const response = await fixtureFetcher(input, init);
+    if (response.headers.get("content-type")?.startsWith("text/html")) {
+      if (++htmlRequests === 6) allStarted();
+      await htmlGate;
+    }
+    return response;
+  };
+  const probing = probeDeployment(sha, tag, { fetcher });
+  let deadline: ReturnType<typeof setTimeout> | undefined;
+  try {
+    await Promise.race([allHtmlStarted, new Promise<never>((_, reject) => {
+      deadline = setTimeout(() => reject(new Error("HTML requests ran sequentially")), 2_000);
+    })]);
+    assert.deepEqual(seen.slice(0, 2), ["/deployment.json", "/project.json"]);
+  } finally {
+    clearTimeout(deadline);
+    unblock();
+    await probing;
+  }
+});
+
+test("independent route failures are reported in route order", async () => {
+  const routes = validRoutes();
+  delete routes["/downloads/linux/latest/"];
+  routes["/support/"] = htmlPage("<title>Support</title><main>Wrong page</main>");
+  await assert.rejects(() => probeDeployment(sha, tag, mocked(routes)), (error: unknown) => {
+    assert.ok(error instanceof AggregateError);
+    assert.equal(error.errors.length, 2);
+    assert.match(error.message, /downloads\/linux\/latest\/:.*404.*support\/:.*expected site content/);
+    return true;
+  });
+});
