@@ -7,7 +7,7 @@ class FakeButton {
   disabled = false;
   textContent: string;
   dataset: Record<string, string> = {};
-  private label: string | null;
+  private attributes = new Map<string, string>();
   readonly code: string | null;
   private handlers: Array<() => void | Promise<void>> = [];
   constructor(
@@ -17,17 +17,13 @@ class FakeButton {
     label: string | null = null,
   ) {
     this.textContent = text;
-    this.label = label;
+    if (label !== null) this.attributes.set("aria-label", label);
     this.code = code;
     if (explicitText !== undefined) this.dataset.copyText = explicitText;
   }
-  getAttribute(name: string) { return name === "aria-label" ? this.label : null; }
-  setAttribute(name: string, value: string) {
-    if (name === "aria-label") this.label = value;
-  }
-  removeAttribute(name: string) {
-    if (name === "aria-label") this.label = null;
-  }
+  getAttribute(name: string) { return this.attributes.get(name) ?? null; }
+  setAttribute(name: string, value: string) { this.attributes.set(name, value); }
+  removeAttribute(name: string) { this.attributes.delete(name); }
   closest(selector: string) {
     if (selector !== ".code-block" || this.code === null) return null;
     return { querySelector: (name: string) =>
@@ -113,12 +109,33 @@ test("pending copies cannot trigger duplicate writes", async () => {
   const pending = new Promise<void>(resolve => { finish = resolve; });
   enhance([button], { writeText: () => { writes++; return pending; } }, () => {}, () => {});
   const first = button.click();
-  assert.equal(button.disabled, true);
+  assert.equal(button.disabled, false, "Native disabled would blur a focused button");
+  assert.equal(button.getAttribute("aria-disabled"), "true");
   await button.click();
   assert.equal(writes, 1);
   finish?.();
   await first;
   assert.equal(button.disabled, false);
+  assert.equal(button.getAttribute("aria-disabled"), null);
+});
+
+test("clearing a pending write restores the previous aria-disabled state", async () => {
+  const enabled = new FakeButton("Copy", "source");
+  enabled.setAttribute("aria-disabled", "false");
+  const ariaDisabled = new FakeButton("Copy", "source");
+  ariaDisabled.setAttribute("aria-disabled", "true");
+  const nativelyDisabled = new FakeButton("Copy", "source");
+  nativelyDisabled.disabled = true;
+  let writes = 0;
+  enhance([enabled, ariaDisabled, nativelyDisabled],
+    { writeText: async () => { writes++; throw Error("Denied"); } }, () => {}, () => {});
+  await enabled.click();
+  await ariaDisabled.click();
+  await nativelyDisabled.click();
+  assert.equal(writes, 1);
+  assert.equal(enabled.getAttribute("aria-disabled"), "false");
+  assert.equal(ariaDisabled.getAttribute("aria-disabled"), "true");
+  assert.equal(nativelyDisabled.disabled, true);
 });
 
 test("missing content and unsupported clipboard keep copy buttons hidden", async () => {

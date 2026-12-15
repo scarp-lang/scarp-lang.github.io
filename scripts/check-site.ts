@@ -252,8 +252,20 @@ const themeCases: Array<{ stored: string | null; systemDark: boolean; blocked?: 
 ];
 for (const scenario of themeCases) {
   const rootElement: { dataset: { theme?: string } } = { dataset: {} };
+  let themeColor: string | undefined;
   runInNewContext(bootstrap, {
-    document: { documentElement: rootElement },
+    document: {
+      documentElement: rootElement,
+      querySelector: (selector: string) => {
+        assert.equal(selector, 'meta[name="theme-color"]');
+        return {
+          setAttribute: (attribute: string, value: string) => {
+            assert.equal(attribute, "content");
+            themeColor = value;
+          },
+        };
+      },
+    },
     localStorage: { getItem: () => {
       if (scenario.blocked) throw new Error('Storage unavailable');
       return scenario.stored;
@@ -261,6 +273,8 @@ for (const scenario of themeCases) {
     matchMedia: () => ({ matches: scenario.systemDark }),
   }, { timeout: 1000 });
   assert.equal(rootElement.dataset.theme, scenario.expected, 'Compiled theme bootstrap chose the wrong theme');
+  assert.equal(themeColor, scenario.expected === 'dark' ? '#0d1625' : '#f9fbfd',
+    'Compiled theme bootstrap chose the wrong browser chrome color');
 }
 console.log(`Validated ${pages.length} HTML pages, ${links} local links/assets, snapshot, sitemap, and RSS.`);
 console.log(`Validated ${themeCases.length} early-theme scenarios from the generated JavaScript.`);

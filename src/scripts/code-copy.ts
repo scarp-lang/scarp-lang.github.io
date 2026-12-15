@@ -38,12 +38,17 @@ export function enhanceCopyButtons(
     const originalText = button.textContent ?? "Copy";
     const originalLabel = button.getAttribute("aria-label");
     let generation = 0;
+    let pending = false;
     button.hidden = false;
 
     button.addEventListener("click", async () => {
-      if (button.disabled) return;
+      const originalDisabled = button.getAttribute("aria-disabled");
+      if (pending || button.disabled || originalDisabled === "true") return;
       const current = ++generation;
-      button.disabled = true;
+      pending = true;
+      // Native disabled state blurs a focused button. Keep it in the
+      // keyboard order, and suppress repeated activation in the handler.
+      button.setAttribute("aria-disabled", "true");
       try {
         await clipboard.writeText(text);
         button.textContent = "Copied!";
@@ -56,7 +61,9 @@ export function enhanceCopyButtons(
         button.setAttribute("aria-label", (originalLabel ?? originalText) + " — failed");
         announce("Could not copy. Select the text and copy it manually.");
       } finally {
-        button.disabled = false;
+        pending = false;
+        if (originalDisabled === null) button.removeAttribute("aria-disabled");
+        else button.setAttribute("aria-disabled", originalDisabled);
         // A previous click must not reset the message from a later attempt.
         schedule(() => {
           if (generation !== current) return;
