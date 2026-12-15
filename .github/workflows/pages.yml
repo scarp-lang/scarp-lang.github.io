@@ -12,14 +12,14 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with:
           node-version: 26
           cache: npm
       - run: npm ci
       - run: npm run check
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: scarp-lang/scarp
           ref: afe8b5380c9d6c4774162e51c6c9bc8b90901671
@@ -30,7 +30,7 @@ jobs:
         env:
           SCARP_BIN: .compiler/target/debug/scarp
       - name: Check out published Scarp source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: scarp-lang/scarp
           ref: 1fb543716cdac3ecf99d271a071c3129cfc6ab86
@@ -68,7 +68,7 @@ jobs:
       - uses: actions/deploy-pages@v4
         id: deployment
       - name: Check out website smoke-test source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           persist-credentials: false
       - name: Set up Node.js for smoke testing

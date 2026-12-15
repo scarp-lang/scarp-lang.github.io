@@ -9,7 +9,7 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with:
           node-version: 26
@@ -17,7 +17,7 @@ jobs:
       - run: npm ci
       - run: npm run check
       - name: Check out the published compiler source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: scarp-lang/scarp
           ref: afe8b5380c9d6c4774162e51c6c9bc8b90901671
@@ -30,7 +30,7 @@ jobs:
         env:
           SCARP_BIN: .compiler/target/debug/scarp
       - name: Check out the latest published interpreter source (reviewed)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: scarp-lang/scarp
           ref: 1fb543716cdac3ecf99d271a071c3129cfc6ab86
