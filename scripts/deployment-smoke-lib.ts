@@ -81,7 +81,10 @@ export async function probeDeployment(
     { path: "/downloads/macos/latest/", token: 'data-latest-download="macos"' },
     { path: "/support/", token: "support" },
   ];
-  for (const route of routes) {
+  // Provenance and release metadata above are prerequisites. The fixed set of
+  // independent HTML checks can then share one timeout window. Waiting for every
+  // result avoids leaving requests running when the deployment poll retries.
+  const results = await Promise.allSettled(routes.map(async route => {
     const html = await get(route.path, "text/html");
     const marker = `<meta name="scarp-build-commit" content="${expectedCommit}"/>`;
     if (!html.includes(marker)) {
@@ -90,6 +93,11 @@ export async function probeDeployment(
     if (!html.includes("<title>") || !html.includes(route.token)) {
       throw new Error(`${route.path}: missing expected site content`);
     }
+  }));
+  const errors = results.flatMap(result => result.status === "rejected" ? [result.reason as unknown] : []);
+  if (errors.length === 1) throw errors[0];
+  if (errors.length > 1) {
+    throw new AggregateError(errors, errors.map(error => String(error)).join("; "));
   }
 }
 
