@@ -289,6 +289,45 @@ test("quick search opens from header and shortcuts, ranks Hindi results, and res
   });
 });
 
+test("quick search keeps IME edits in the input until composition commits", async () => {
+  await inPage("quick-search-ime", { viewport: { width: 390, height: 844 } }, async page => {
+    await page.goto(origin + "/", { waitUntil: "networkidle" });
+    await page.locator("[data-quick-trigger]").click();
+    const dialog = page.locator("#quick-search");
+    const input = page.locator("#quick-search-input");
+    const count = page.locator("[data-quick-count]");
+    const allResults = page.locator("[data-quick-all]");
+    const before = await count.textContent();
+    const beforeHref = await allResults.getAttribute("href");
+    const dismissAllowed = await input.evaluate(element => {
+      const field = element as HTMLInputElement;
+      field.dispatchEvent(new CompositionEvent("compositionstart", { bubbles: true }));
+      field.value = "डाउ";
+      field.dispatchEvent(new InputEvent("input", { bubbles: true, isComposing: true }));
+      field.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true, cancelable: true }));
+      field.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }));
+      return field.closest("dialog")?.dispatchEvent(new Event("cancel", { cancelable: true }));
+    });
+    assert.equal(dismissAllowed, false);
+    assert.equal(await dialog.isVisible(), true);
+    assert.equal(await input.evaluate(element => element === document.activeElement), true);
+    assert.equal(await input.inputValue(), "डाउ");
+    assert.equal(await count.textContent(), before);
+    assert.equal(await allResults.getAttribute("href"), beforeHref);
+    await input.evaluate(element => {
+      const field = element as HTMLInputElement;
+      field.value = "डाउनलोड";
+      field.dispatchEvent(new CompositionEvent("compositionend", { bubbles: true, data: field.value }));
+      field.dispatchEvent(new InputEvent("input", { bubbles: true }));
+    });
+    assert.equal(await count.textContent(), "1 result.");
+    assert.equal(await page.locator("[data-quick-item]:visible").getAttribute("data-quick-path"), "/downloads/");
+    assert.equal(new URL((await allResults.getAttribute("href"))!, origin).searchParams.get("q"), "डाउनलोड");
+    await input.press("Escape");
+    assert.equal(await dialog.isVisible(), false);
+  });
+});
+
 test("quick-search shortcuts respect editors and the full search directory", async () => {
   await inPage("quick-shortcuts", { viewport: { width: 1280, height: 800 } }, async page => {
     await page.goto(origin + "/features/", { waitUntil: "networkidle" });

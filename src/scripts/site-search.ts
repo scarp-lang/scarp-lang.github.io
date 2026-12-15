@@ -1,4 +1,6 @@
 import { searchEntries, searchEntriesFor } from "../data/search.ts";
+import { normalizeSearchQuery } from "../data/search-query.ts";
+import { observeSearchInput } from "./search-input.ts";
 
 /**
  * Progressive enhancement for the static website directory.
@@ -25,9 +27,25 @@ export function enhanceSiteSearch(doc: Document, win: Window): void {
       const empty = doc.querySelector<HTMLElement>("[data-search-empty]");
       const clear = doc.querySelector<HTMLButtonElement>("[data-search-clear]");
       const fromUrl = () =>
-        (new URLSearchParams(win.location.search).get("q") ?? "").slice(0, 120);
+        normalizeSearchQuery(new URLSearchParams(win.location.search).get("q") ?? "");
+      let renderedQuery: string | undefined;
 
-      const update = (query: string, syncUrl: boolean) => {
+      const update = (rawQuery: string, syncUrl: boolean) => {
+        const query = normalizeSearchQuery(rawQuery);
+        if (syncUrl) {
+          const url = new URL(win.location.href);
+          const previousQuery = url.searchParams.get("q");
+          // Skip duplicate events and preserve state already held by this entry.
+          if (previousQuery !== (query || null)) {
+            if (query) url.searchParams.set("q", query);
+            else url.searchParams.delete("q");
+            try { win.history.replaceState(win.history.state, "", url.pathname + url.search + url.hash); }
+            catch { /* Result filtering still works if the browser limits history writes. */ }
+          }
+        }
+        if (clear) clear.hidden = input.value.length === 0;
+        if (renderedQuery === query) return;
+        renderedQuery = query;
         const matches = searchEntriesFor(query);
         const visible = new Set(matches.map(entry => entry.path));
         items.forEach((item, path) => { item.hidden = !visible.has(path); });
@@ -36,30 +54,22 @@ export function enhanceSiteSearch(doc: Document, win: Window): void {
           if (item) list.append(item);
         });
 
-        if (count) count.textContent = query.trim()
-          ? `${matches.length} ${matches.length === 1 ? "result" : "results"} for “${query.trim()}”`
+        if (count) count.textContent = query
+          ? `${matches.length} ${matches.length === 1 ? "result" : "results"} for “${query}”`
           : `Browse all ${matches.length} pages`;
         // A short live-region message avoids reading the full query every keystroke.
         if (status) status.textContent = matches.length === 0
           ? "No matching pages."
           : `${matches.length} ${matches.length === 1 ? "result" : "results"}.`;
         if (empty) empty.hidden = matches.length !== 0;
-        if (clear) clear.hidden = input.value.length === 0;
-
-        if (syncUrl) {
-          const url = new URL(win.location.href);
-          if (query.trim()) url.searchParams.set("q", query.trim());
-          else url.searchParams.delete("q");
-          win.history.replaceState(null, "", url.pathname + url.search + url.hash);
-        }
       };
 
       form.hidden = false;
       input.value = fromUrl();
       update(input.value, false);
-      input.addEventListener("input", () => update(input.value, true));
+      const composition = observeSearchInput(input, () => update(input.value, true));
       input.addEventListener("keydown", event => {
-        if (event.key !== "Escape" || !input.value) return;
+        if (event.key !== "Escape" || composition.ownsKey(event) || !input.value) return;
         event.preventDefault();
         input.value = "";
         update("", true);
@@ -71,7 +81,7 @@ export function enhanceSiteSearch(doc: Document, win: Window): void {
       });
       form.addEventListener("submit", event => {
         event.preventDefault();
-        update(input.value, true);
+        if (!composition.isComposing()) update(input.value, true);
       });
       win.addEventListener("popstate", () => {
         input.value = fromUrl();
