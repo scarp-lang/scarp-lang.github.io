@@ -6,6 +6,7 @@ import { project } from '../src/data/project.ts';
 import { publishedCompiler } from '../src/data/releases.ts';
 import { ecosystemReviewedOn } from '../src/data/ecosystem.ts';
 import { accessibilityProblems } from './accessibility-contracts.ts';
+import { assertWebsiteCrawlContracts, portableRelative } from './website-crawl-contracts.ts';
 
 const root = resolve('dist');
 async function walk(directory: string): Promise<string[]> {
@@ -15,6 +16,7 @@ async function walk(directory: string): Promise<string[]> {
 const files = await walk(root);
 assert(files.includes(join(root, '.nojekyll')), 'Missing GitHub Pages .nojekyll marker in the static build');
 const pages = files.filter(path => path.endsWith('.html'));
+const generated = new Map<string, string>();
 const logoWebp = await readFile(join(root, 'brand/scarp-logo.webp'));
 assert(logoWebp.length > 1024 && logoWebp.length <= 32 * 1024,
   `Optimized display logo must be <= 32 KiB, found ${logoWebp.length} bytes`);
@@ -33,7 +35,7 @@ assert.equal(faviconIco.subarray(0, 4).toString('hex'), '00000100', 'Invalid ICO
 
 
 /* Guard generated JavaScript/CSS bundle sizes; not a Core Web Vitals claim. */
-for (const file of files.filter(path => /\/assets\/[^/]+\.(?:js|css)$/.test(path))) {
+for (const file of files.filter(path => /^assets\/[^/]+\.(?:js|css)$/.test(portableRelative(root, path)))) {
   const bytes = (await stat(file)).size;
   assert(bytes <= 128 * 1024, `Oversized frontend asset (${bytes} bytes): ${file}`);
 }
@@ -41,6 +43,7 @@ for (const file of files.filter(path => /\/assets\/[^/]+\.(?:js|css)$/.test(path
 const ids = new Map<string, Set<string>>();
 for (const page of pages) {
   const html = await readFile(page, 'utf8');
+  generated.set(portableRelative(root, page), html);
   assert.deepEqual(accessibilityProblems(html), [], `Accessibility contract failed for ${page}`);
   assert.match(html, /src="\/brand\/scarp-logo\.webp"/, `Optimized logo missing from ${page}`);
   assert.match(html, /rel="icon" type="image\/png" sizes="64x64" href="\/brand\/scarp-favicon\.png"/,
@@ -66,9 +69,9 @@ for (const page of pages) {
   const html = await readFile(page, 'utf8');
   for (const [, attribute, raw] of html.matchAll(/\b(href|src)="([^"]*)"/g)) {
     if (!raw || /^(https?:|mailto:|data:|\/\/)/.test(raw)) continue;
-    const url = new URL(raw.replaceAll('&amp;', '&'), `https://scarp-lang.github.io/${page.slice(root.length + 1)}`);
+    const url = new URL(raw.replaceAll('&amp;', '&'), `https://scarp-lang.github.io/${portableRelative(root, page)}`);
     let path = resolve(root, '.' + decodeURIComponent(url.pathname));
-    assert(path.startsWith(root + '/') || path === root, `Escaping URL: ${raw}`);
+    portableRelative(root, path);
     const info = await stat(path).catch(() => assert.fail(`Broken ${attribute} ${raw} in ${page}`));
     if (info.isDirectory()) path = join(path, 'index.html');
     await stat(path);
@@ -122,11 +125,8 @@ for (const item of downloads) {
   assert.match(item.hash, /^[0-9a-f]{64}$/);
 }
 const sitemap = await readFile(join(root, 'sitemap.xml'), 'utf8');
-for (const page of pages.filter(path => !path.endsWith('/404.html') && !/\/downloads\/(?:windows|linux|macos)\/latest\/index\.html$/.test(path))) {
-  const route = page.slice(root.length).replace(/index\.html$/, '');
-  assert(sitemap.includes(`<loc>https://scarp-lang.github.io${route}</loc>`), `Sitemap missing ${route}`);
-}
-assert(!sitemap.includes('/404'), '404 must not be indexed');
+const robots = await readFile(join(root, 'robots.txt'), 'utf8');
+assertWebsiteCrawlContracts(generated, sitemap, robots);
 const feedXml = await readFile(join(root, 'feed.xml'), 'utf8');
 assert.match(feedXml, /<rss version="2.0">/);
 assert(feedXml.includes('<link>https://scarp-lang.github.io/news/offline-projects/</link>'), 'RSS missing historical alpha.4 announcement');

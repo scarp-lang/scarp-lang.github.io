@@ -1,8 +1,10 @@
 import { defineConfig, normalizePath } from "vite";
 import { developmentAssets } from "./src/site/context.ts";
 
-export default defineConfig({
-  appType: "custom",
+export default defineConfig(({ isPreview }) => ({
+  // Dev renders routes in our SSR middleware. Preview serves the generated MPA
+  // directory indexes, without an SPA fallback that could mask missing routes.
+  appType: isPreview ? "mpa" : "custom",
   server: { allowedHosts: ["terminal.local"] },
   plugins: [
     {
@@ -58,4 +60,4 @@ export default defineConfig({
       },
     },
   ],
-});
+}));
