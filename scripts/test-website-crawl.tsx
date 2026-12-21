@@ -54,6 +54,18 @@ test("ecosystem projects distinguish reviewed artifacts from a live release feed
   assert(html.includes('datetime="2026-12-21">21 December 2026') || html.includes('dateTime="2026-12-21">21 December 2026'));
 });
 
+test("ecosystem links the official Hugging Face identity and identifies dataset status", () => {
+  const ecosystem = findPage("/ecosystem/");
+  assert(ecosystem);
+  const html = renderPage(ecosystem, developmentAssets);
+  const research = /<section\b[^>]*aria-labelledby="ecosystem-hugging-face-title"[^>]*>([\s\S]*?)<\/section>/.exec(html)?.[1];
+  assert(research, "Hugging Face section must be visible in server-rendered ecosystem HTML");
+  assert.match(research, /<a href="https:\/\/huggingface\.co\/ScarpLang">ScarpLang on Hugging Face<\/a>/);
+  assert.match(research, /<a href="https:\/\/huggingface\.co\/datasets\/ScarpLang\/scarp-ai-data">Scarp AI Data dataset card<\/a>/);
+  assert.match(research, /A training dataset has not been published\./);
+  assert.match(research, /<a href="\/ai\/#scarp-ai-data">/);
+});
+
 test("generated crawl contracts catch route, index, and sitemap regressions", async () => {
   const { assertWebsiteCrawlContracts } = await import("./website-crawl-contracts.ts");
   const { outputPath } = await import("../src/site/pages.ts");
