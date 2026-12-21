@@ -5,7 +5,7 @@
 import { project } from "./project.ts";
 import { publishedCompiler } from "./releases.ts";
 
-export const ecosystemReviewedOn = "2026-11-19";
+export const ecosystemReviewedOn = "2026-12-21";
 
 export interface EcosystemProject {
   id: string;
@@ -28,7 +28,7 @@ export const ecosystemProjects = [
     status: "Experimental prerelease",
     version: publishedCompiler.tag,
     summary: "The official Rust interpreter, language implementation, CLI, and release source.",
-    limitation: "Published alpha.5 adds shaped tensors, bounded differentiation and optimizers, typed 128-bit integers, and experimental standalone Linux x86-64 ELF64 output for a restricted scalar subset. Ordinary scarp exec remains interpreter-backed. A general native backend, integrated LSP, GPU runtime and stable ABI are not provided.",
+    limitation: "Ordinary scarp exec remains interpreter-backed. This website pins a reviewed compiler release for its examples; check the upstream release archive for newer capabilities and their limits.",
     website: `${project.repo}/releases`,
     source: project.repo,
     evidence: publishedCompiler.release,
@@ -74,11 +74,23 @@ export const ecosystemProjects = [
     name: "Scarp for VS Code",
     category: "Editor tooling",
     status: "Experimental prerelease",
-    version: "v0.1.4",
+    version: "v0.1.6",
     summary: "Syntax highlighting and commands for running and verifying Scarp files with the official compiler.",
-    limitation: "Requires a compatible Scarp interpreter; native compilation and project builds are not supported.",
+    limitation: "Requires a compatible, separately installed Scarp compiler. Workspace commands must be explicitly requested; source is not run automatically.",
     website: "https://scarp-lang.github.io/scarp-vscode/",
     source: "https://github.com/scarp-lang/scarp-vscode",
-    evidence: "https://github.com/scarp-lang/scarp-vscode/releases/tag/v0.1.4",
+    evidence: "https://github.com/scarp-lang/scarp-vscode/releases/tag/v0.1.6",
+  },
+  {
+    id: "studio",
+    name: "Scarp Studio",
+    category: "Desktop editor",
+    status: "Experimental Windows x64 prerelease",
+    version: "v0.0.2-alpha.1",
+    summary: "Official Scarp-focused desktop IDE with a project explorer and explicit compiler actions.",
+    limitation: "The reviewed Windows x64 binaries are unsigned. Requires Windows 11, WebView2, and a separately installed Scarp compiler for execution.",
+    website: "https://github.com/scarp-lang/scarp-studio/releases",
+    source: "https://github.com/scarp-lang/scarp-studio",
+    evidence: "https://github.com/scarp-lang/scarp-studio/releases/tag/v0.0.2-alpha.1",
   },
 ] as const satisfies readonly EcosystemProject[];

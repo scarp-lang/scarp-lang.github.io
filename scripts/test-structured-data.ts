@@ -41,3 +41,17 @@ test("schema JSON remains valid while script-breaking characters are escaped", (
   assert.equal(page.name, dangerous);
   assert.equal(page.description, dangerous);
 });
+
+test("only the homepage links its public software source as a truthful entity", () => {
+  const home = JSON.parse(websiteStructuredData("Scarp Programming Language", "Experimental", origin + "/"));
+  const [site, page] = home["@graph"];
+  assert.equal(site.alternateName, "ScarpLang");
+  assert.equal(page.mainEntity["@type"], "SoftwareSourceCode");
+  assert.equal(page.mainEntity.codeRepository, "https://github.com/scarp-lang/scarp");
+  assert.equal(page.mainEntity.license, "https://github.com/scarp-lang/scarp/blob/main/LICENSE");
+  assert.equal(page.mainEntity.programmingLanguage, "Rust");
+  for (const unsupported of ["aggregateRating", "offers", "softwareVersion"])
+    assert(!Object.hasOwn(page.mainEntity, unsupported), unsupported);
+  const nested = JSON.parse(websiteStructuredData("Docs", "Experimental", origin + "/learn/"));
+  assert.equal(nested["@graph"][1].mainEntity, undefined);
+});

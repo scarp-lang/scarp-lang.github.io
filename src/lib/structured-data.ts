@@ -17,6 +17,7 @@ export function websiteStructuredData(
         "@type": "WebSite",
         "@id": websiteId,
         name: "Scarp Programming Language",
+        alternateName: "ScarpLang",
         url: `${project.origin}/`,
         description: "Official website for the experimental Scarp Programming Language.",
         publisher: {
@@ -33,6 +34,19 @@ export function websiteStructuredData(
         description,
         inLanguage: "en",
         isPartOf: { "@id": websiteId },
+        // The homepage visibly identifies the Rust implementation, Apache-2.0
+        // license, and official source repository. Do not describe a hypothetical
+        // production application or attach version/rating/offer claims.
+        ...(canonical === project.origin + "/" ? {
+          mainEntity: {
+            "@type": "SoftwareSourceCode",
+            "@id": project.repo + "#source",
+            name: "Scarp compiler and interpreter source",
+            codeRepository: project.repo,
+            programmingLanguage: "Rust",
+            license: project.repo + "/blob/main/LICENSE",
+          },
+        } : {}),
       },
     ],
   };

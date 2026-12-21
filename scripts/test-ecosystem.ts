@@ -4,12 +4,12 @@ import { ecosystemProjects, ecosystemReviewedOn } from "../src/data/ecosystem.ts
 import { publishedCompiler } from "../src/data/releases.ts";
 
 test("official ecosystem snapshot is complete and stable to audit", () => {
-  assert.equal(ecosystemReviewedOn, "2026-11-19");
-  assert.equal(ecosystemProjects.length, 5);
+  assert.equal(ecosystemReviewedOn, "2026-12-21");
+  assert.equal(ecosystemProjects.length, 6);
   assert.deepEqual(ecosystemProjects.map(project => project.id), [
-    "compiler", "docs", "playground", "examples", "vscode",
+    "compiler", "docs", "playground", "examples", "vscode", "studio",
   ]);
-  assert.equal(new Set(ecosystemProjects.map(project => project.source)).size, 5);
+  assert.equal(new Set(ecosystemProjects.map(project => project.source)).size, 6);
 });
 
 test("all projects link to the verified organization and public evidence", () => {
@@ -29,7 +29,8 @@ test("published versions are recorded only where source evidence supports them",
   assert.equal(versions.get("docs"), null);
   assert.equal(versions.get("playground"), "v0.0.2");
   assert.equal(versions.get("examples"), "v0.1.0-alpha.5");
-  assert.equal(versions.get("vscode"), "v0.1.4");
+  assert.equal(versions.get("vscode"), "v0.1.6");
+  assert.equal(versions.get("studio"), "v0.0.2-alpha.1");
   for (const project of ecosystemProjects) {
     if (project.version) assert(project.evidence.endsWith("/" + project.version));
   }

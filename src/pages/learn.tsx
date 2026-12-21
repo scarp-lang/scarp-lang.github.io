@@ -14,10 +14,11 @@ export default function LearnPage() {
       <p>
         Scarp is an experimental interpreter. Start by choosing a matching
         release, rather than mixing commands from different prereleases.
-        The latest reviewed published release is{" "}
+        This guide uses the website-reviewed prerelease{" "}
         <a href={publishedCompiler.release}>{publishedCompiler.tag}</a>. The
         older <a href={project.release}>{project.tag}</a> version remains the
-        baseline for the homepage examples and some documentation.
+        baseline for the homepage examples and some documentation. See the{" "}
+        <a href={project.repo + "/releases"}>upstream release archive</a> for newer releases.
       </p>
 
       <h2 id="01--get-the-interpreter">01 · Get the interpreter</h2>
@@ -58,7 +59,7 @@ export default function LearnPage() {
         With <strong>{publishedCompiler.tag}</strong>, statically check the
         source and then execute it:
       </p>
-      <CodeBlock filename="Terminal · published alpha.18" code={"scarp verify hello.srp\nscarp exec hello.srp"} />
+      <CodeBlock filename={"Terminal · reviewed " + publishedCompiler.tag} code={"scarp verify hello.srp\nscarp exec hello.srp"} />
       <p>
         Expected output when executed:
       </p>

@@ -1,11 +1,13 @@
 import Base from "../layouts/Base.tsx";
 import { ecosystemProjects, ecosystemReviewedOn } from "../data/ecosystem.ts";
+import { huggingFace } from "../data/project.ts";
+import { formatNewsDate } from "../lib/date.ts";
 
 export default function EcosystemPage() {
   return (
     <Base
       title="Ecosystem"
-      description="Explore the Scarp compiler, official documentation, browser playground, practical examples, and VS Code extension, with honest prerelease status."
+      description="Explore the Scarp compiler, official documentation, browser playground, practical examples, VS Code extension, and Scarp Studio, with honest prerelease status."
     >
       <section className="wrap page-heading ecosystem-heading">
         <p className="eyebrow">Official Scarp ecosystem</p>
@@ -17,7 +19,7 @@ export default function EcosystemPage() {
           or work in your editor. Each tool is developing at its own pace.
         </p>
         <p className="small muted ecosystem-reviewed">
-          Reviewed <time dateTime={ecosystemReviewedOn}>7 November 2026</time>. This is a documented snapshot, not a live availability monitor.
+          Reviewed <time dateTime={ecosystemReviewedOn}>{formatNewsDate(ecosystemReviewedOn)}</time>. This is a documented snapshot, not a live availability monitor.
         </p>
       </section>
 
@@ -38,17 +40,30 @@ export default function EcosystemPage() {
               </div>
               <p className="eyebrow">{item.category}</p>
               <h3>{item.name}</h3>
-              {item.version && <p className="ecosystem-version">Published: <strong>{item.version}</strong></p>}
+              {item.version && <p className="ecosystem-version">Reviewed release: <strong>{item.version}</strong></p>}
               <p className="ecosystem-summary">{item.summary}</p>
               <p className="ecosystem-limit"><strong>Know before using:</strong> {item.limitation}</p>
               <div className="ecosystem-links">
                 <a className="button primary" href={item.website}>Open project <span aria-hidden="true">↗</span></a>
                 <a href={item.source}>Source code ↗</a>
                 <a href={item.evidence}>Status evidence ↗</a>
+                {item.version && item.website !== item.source + "/releases" &&
+                  <a href={item.source + "/releases"}>Release archive ↗</a>}
               </div>
             </article>
           ))}
         </div>
+      </section>
+
+      <section className="wrap ecosystem-path" aria-labelledby="ecosystem-hugging-face-title">
+        <p className="eyebrow">AI research</p>
+        <h2 id="ecosystem-hugging-face-title">Scarp Programming Language on Hugging Face</h2>
+        <p>
+          <a href={huggingFace.profile}>ScarpLang on Hugging Face</a> is the official Scarp Programming Language organization profile.
+          The <a href={huggingFace.dataset}>Scarp AI Data dataset card</a> describes work in progress on compiler-pinned
+          programming tasks, reference solutions, and executable checks. A training dataset has not been published.
+        </p>
+        <p><a href="/ai/#scarp-ai-data">Read more about Scarp AI Data</a>.</p>
       </section>
 
       <section className="wrap ecosystem-path" aria-labelledby="ecosystem-path-title">

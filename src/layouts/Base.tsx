@@ -22,7 +22,7 @@ export default function Base({
   const { path, assets } = useContext(SiteContext);
   const canonical = new URL(path, project.origin).href;
   const pageTitle = title === "Home"
-    ? "Scarp — Build Beyond Boundaries"
+    ? "Scarp Programming Language · ScarpLang"
     : `${title} · Scarp Programming Language`;
   const themeBootstrap = `(${initializeTheme.toString()})();`;
   return (
@@ -44,7 +44,7 @@ export default function Base({
         <meta property="og:type" content="website" />
         <meta
           property="og:title"
-          content={`${title === "Home" ? "Build Beyond Boundaries" : title} · Scarp`}
+          content={title === "Home" ? pageTitle : `${title} · Scarp`}
         />
         <meta property="og:description" content={description} />
         <meta property="og:url" content={canonical} />

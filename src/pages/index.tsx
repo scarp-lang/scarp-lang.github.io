@@ -12,14 +12,14 @@ export default function IndexPage() {
         <a className="release-pill" href="/releases/">
           <span className="status-dot" aria-hidden="true"></span>
           {publishedCompiler.tag}
-          <span className="pill-label">Latest published alpha</span>
+          <span className="pill-label">Website-reviewed alpha</span>
           <span aria-hidden="true">↗</span>
         </a>
         <div className="hero-grid">
           <div className="hero-copy">
             <p className="eyebrow">The Scarp Programming Language</p>
             <h1>
-              Build beyond
+              Build beyond{" "}
               <br />
               <span>boundaries.</span>
             </h1>
