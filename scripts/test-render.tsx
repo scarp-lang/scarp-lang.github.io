@@ -17,7 +17,7 @@ test('every registered page renders a complete, distinct static document', () =>
   const coreRoutes = [
     '/', '/features/', '/ecosystem/', '/development/', '/roadmap/', '/releases/',
     '/compatibility/', '/migration/', '/downloads/', '/downloads/windows/latest/',
-    '/downloads/linux/latest/', '/downloads/macos/latest/', '/learn/', '/ai/',
+    '/downloads/linux/latest/', '/downloads/macos/latest/', '/learn/', '/first-run/', '/ai/',
     '/community/', '/contribute/', '/faq/', '/support/', '/search/', '/news/', '/404.html',
   ];
   // Keep all required pages and every historical news article registered.
