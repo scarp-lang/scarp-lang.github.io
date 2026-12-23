@@ -247,3 +247,36 @@ test("all fragment identifiers round-trip values without arbitrary markup", () =
     assert.match(sharePath(normalizeSelection({ symptom: one }), one), /^\/first-run\/\?symptom=[a-z-]+#guide-[a-z-]+$/u);
   }
 });
+
+test("clipboard and history failures leave the tutorial usable and never change the selected recipe", async () => {
+  const guide = fixture("?symptom=manifest");
+  guide.browser.history.replaceState = () => { throw new Error("read-only history"); };
+  guide.browser.navigator.clipboard.writeText = async () => { throw new Error("clipboard denied"); };
+  assert.ok(guide.init());
+  guide.get("terminal").value = "posix";
+  guide.get("launcher").value = "beside";
+  assert.doesNotThrow(() => guide.get("launcher").emit("change"));
+  const field = guide.commandText.get("manifest/project-info");
+  assert.equal(field?.textContent, "./scarp project info --json .");
+  guide.buttons.get("manifest/project-info")?.emit("click");
+  await Promise.resolve();
+  await Promise.resolve();
+  assert.match(guide.get("status").textContent, /visible command and copy it manually/u);
+  assert.equal(field?.textContent, "./scarp project info --json .");
+  assert.equal(guide.controls.get("manifest")?.hidden, false);
+});
+
+test("a clipboard completion cannot overwrite the announcement for a newer selection", async () => {
+  const guide = fixture("?symptom=manifest");
+  let finish!: () => void;
+  guide.browser.navigator.clipboard.writeText = () => new Promise<void>(resolve => { finish = resolve; });
+  assert.ok(guide.init());
+  guide.buttons.get("manifest/project-info")?.emit("click");
+  guide.get("reset").emit("click");
+  const latestNotice = guide.get("status").textContent;
+  finish();
+  await Promise.resolve();
+  await Promise.resolve();
+  assert.equal(guide.get("status").textContent, latestNotice);
+  assert.match(latestNotice, /Showing 12 guides/u);
+});
