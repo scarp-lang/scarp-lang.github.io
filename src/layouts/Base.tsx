@@ -71,6 +71,9 @@ export default function Base({
         {path === "/support/" && (
           <link rel="stylesheet" href={assets.supportStyle} />
         )}
+        {path === "/first-run/" && assets.firstRunStyle && (
+          <link rel="stylesheet" href={assets.firstRunStyle} />
+        )}
       </head>
       <body>
         <a className="skip-link" href="#main">
@@ -186,6 +189,9 @@ export default function Base({
         <script type="module" src={assets.siteScript} />
         {path === "/support/" && (
           <script type="module" src={assets.supportScript} />
+        )}
+        {path === "/first-run/" && assets.firstRunScript && (
+          <script type="module" src={assets.firstRunScript} />
         )}
       </body>
     </html>

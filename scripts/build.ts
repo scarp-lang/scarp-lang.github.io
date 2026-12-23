@@ -13,6 +13,7 @@ await build({
   input: {
     site: resolve("src/scripts/site.ts"),
     support: resolve("src/scripts/support.ts"),
+    firstRun: resolve("src/scripts/first-run.ts"),
   },
   build: {
     outDir: "dist",
@@ -46,6 +47,8 @@ const assets: SiteAssets = {
   supportScript: scriptFor("src/scripts/support.ts"),
   globalStyle: await stylesheet("global"),
   supportStyle: await stylesheet("support"),
+  firstRunScript: scriptFor("src/scripts/first-run.ts"),
+  firstRunStyle: await stylesheet("first-run"),
 };
 const commit = process.env.GITHUB_SHA ?? null;
 assert(commit === null || /^[0-9a-f]{40}$/.test(commit), "GITHUB_SHA must be a 40-character commit");
