@@ -7,7 +7,7 @@ import { hindiSearchAliases } from "../src/data/search-hi.ts";
 test("site search data contains distinct, canonical page paths", () => {
   const corePaths = [
     "/", "/ecosystem/", "/features/", "/development/", "/roadmap/", "/compatibility/",
-    "/migration/", "/releases/", "/downloads/", "/learn/", "/ai/", "/community/",
+    "/migration/", "/releases/", "/downloads/", "/first-run/", "/learn/", "/ai/", "/community/",
     "/contribute/", "/faq/", "/support/", "/news/",
   ];
   assert.deepEqual(searchEntries.map(entry => entry.path).sort(),
@@ -161,4 +161,9 @@ test("alpha.4 release is discoverable in English and Hindi", () => {
   for (const query of ["native recursion", "file-backed BigInt", "scarp bigint", "रिकर्शन", "बड़े पूर्णांक"]) {
     assert(searchEntriesFor(query).some(entry => entry.path === "/news/v007-alpha4-recursion-bigint/"), query);
   }
+});
+
+test("first-run troubleshooting is discoverable in English and Hindi", () => {
+  assert.equal(searchEntriesFor("first-run troubleshooting")[0]?.path, "/first-run/");
+  assert.equal(searchEntriesFor("\u0938\u092e\u0938\u094d\u092f\u093e \u0928\u093f\u0935\u093e\u0930\u0923")[0]?.path, "/first-run/");
 });
