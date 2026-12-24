@@ -218,7 +218,7 @@ export const guideCards = [
     avoid: tr("Do not claim the language or native backend was tested just because the interpreter ran this sample.",
       "इंटरप्रेटर में उदाहरण चलने से पूरी भाषा या नेटिव बैकएंड की जाँच का दावा न करें।"),
     commands: ["verify-file", "exec-file"],
-    guide: { href: "/learn/#02--write-and-run-hello-srp", text: tr("Compare with the first verified sample", "पहले सत्यापित उदाहरण से तुलना") },
+    guide: { href: "/learn/#02--write-your-first-program", text: tr("Compare with the first verified sample", "पहले सत्यापित उदाहरण से तुलना") },
   },
   {
     id: "no-tests",
