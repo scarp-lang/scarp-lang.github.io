@@ -56,6 +56,25 @@ export default function CompatibilityPage() {
         with static-only <code>verify</code>.
       </p>
 
+      <section aria-labelledby="compiler-rollout">
+        <h2 id="compiler-rollout">Desktop compiler release and candidate</h2>
+        <p>
+          Use the <a href="https://github.com/scarp-lang/scarp/releases/tag/v0.0.8-alpha.7">published
+          v0.0.8-alpha.7 archive</a> and its checksum when reproducing a desktop
+          result. Check the compiler your terminal actually uses with <code>scarp --version</code>.
+          The <a href="https://github.com/scarp-lang/scarp/pull/501">v0.0.8-alpha.8
+          package candidate</a> is a review and CI record, not a download recommendation.
+        </p>
+        <p>
+          In the candidate, project inspection uses the manifest root. Direct
+          file commands still use the file's parent as their import boundary.
+          Conditional expressions still require values of the same type on both
+          paths; use a statement to print on either path. Installing a desktop
+          archive does not change this site's Playground, Studio, or editor
+          extension compatibility pins.
+        </p>
+      </section>
+
       <h2 id="fixtures">Exactly what was tested</h2>
       <ul>
         {exampleCompatibility.fixtureNames.map(name => (
