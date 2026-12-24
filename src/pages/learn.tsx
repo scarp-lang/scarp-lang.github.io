@@ -20,6 +20,11 @@ export default function LearnPage() {
         baseline for the homepage examples and some documentation.
       </p>
 
+      <p className="small muted">
+        Not sure what failed? <a href="/first-run/">Choose a first-run troubleshooting guide</a> for
+        installation, manifest, filter, and exact-output checks in English and हिन्दी.
+      </p>
+
       <h2 id="01--get-the-interpreter">01 · Get the interpreter</h2>
       <ol>
         <li>

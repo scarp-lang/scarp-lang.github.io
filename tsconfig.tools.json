@@ -17,5 +17,5 @@
     "skipLibCheck": true
   },
   "include": ["scripts/**/*.ts"],
-  "exclude": ["scripts/build.ts"]
+  "exclude": ["scripts/build.ts", "scripts/test-first-run.ts"]
 }

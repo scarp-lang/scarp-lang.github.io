@@ -46,6 +46,7 @@ import Search from "../pages/search.tsx";
 import Ecosystem from "../pages/ecosystem.tsx";
 import Compatibility from "../pages/compatibility.tsx";
 import Migration from "../pages/migration.tsx";
+import FirstRun from "../pages/first-run.tsx";
 
 export interface SitePage {
   path: `/${string}`;
@@ -68,6 +69,7 @@ export const pages: readonly SitePage[] = [
   { path: "/downloads/linux/latest/", Component: LinuxLatestDownload, noindex: true },
   { path: "/downloads/macos/latest/", Component: MacosLatestDownload, noindex: true },
   { path: "/learn/", Component: Learn },
+  { path: "/first-run/", Component: FirstRun },
   { path: "/ai/", Component: Ai },
   { path: "/community/", Component: Community },
   { path: "/contribute/", Component: Contribute },

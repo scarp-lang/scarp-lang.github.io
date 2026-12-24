@@ -1,0 +1,340 @@
+/* This feature stylesheet is scoped to the first-run route only. */
+.first-run-page {
+  --first-run-edge: var(--line, currentColor);
+  --first-run-radius: 1rem;
+  --first-run-gap: clamp(1rem, 2.5vw, 1.75rem);
+  padding-block: clamp(1.7rem, 5vw, 4.5rem) 4rem;
+}
+
+.first-run-page [hidden] {
+  display: none !important;
+}
+
+.first-run-page :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: .2rem;
+}
+
+.first-run-page [data-fr-lang] {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.first-run-page [data-fr-lang="hi"]:not([hidden])::before {
+  content: "";
+  display: block;
+}
+
+.first-run-page[data-fr-ready] [data-fr-lang="hi"]::before {
+  display: none;
+}
+
+.first-run-hero {
+  max-width: 47rem;
+  margin-block-end: var(--first-run-gap);
+}
+
+.first-run-hero h1 {
+  margin: .4rem 0 .8rem;
+  max-width: 15ch;
+  line-height: 1.1;
+}
+
+.first-run-hero .lead {
+  max-width: 60ch;
+}
+
+.first-run-hero .eyebrow,
+.first-run-kicker,
+.first-run-small-heading {
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+
+.first-run-kicker,
+.first-run-small-heading {
+  font-size: .8rem;
+  margin-block: 0 .5rem;
+}
+
+.first-run-badges,
+.first-run-control-actions,
+.first-run-status-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .55rem .8rem;
+}
+
+.first-run-badges {
+  margin-block-start: 1rem;
+}
+
+.first-run-badges > *,
+.first-run-effect {
+  font-size: .86rem;
+  border: 1px solid var(--first-run-edge);
+  border-radius: 2rem;
+  padding: .32rem .72rem;
+}
+
+.first-run-controls,
+.first-run-topics,
+.first-run-card,
+.first-run-boundaries {
+  border: 1px solid var(--first-run-edge);
+  border-radius: var(--first-run-radius);
+  min-width: 0;
+}
+
+.first-run-controls,
+.first-run-boundaries {
+  padding: clamp(1rem, 3vw, 1.8rem);
+  margin-block-end: var(--first-run-gap);
+}
+
+.first-run-control-heading h2,
+.first-run-section-title h2,
+.first-run-boundaries h2 {
+  margin-block: 0 .5rem;
+}
+
+.first-run-control-heading p {
+  max-width: 62ch;
+  margin-block: .3rem 1rem;
+}
+
+.first-run-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .9rem 1rem;
+}
+
+.first-run-field {
+  min-width: 0;
+}
+
+.first-run-field-wide {
+  grid-column: 1 / -1;
+}
+
+.first-run-label {
+  display: block;
+  font-size: .9rem;
+  font-weight: 700;
+  margin-block: .1rem .35rem;
+}
+
+.first-run-field select,
+.first-run-button {
+  font: inherit;
+  color: inherit;
+  background-color: transparent;
+  border: 1px solid currentColor;
+  border-radius: .48rem;
+  min-height: 44px;
+}
+
+.first-run-field select {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  padding: .5rem .65rem;
+}
+
+.first-run-button {
+  display: inline-flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  align-items: center;
+  cursor: pointer;
+  padding: .48rem .75rem;
+  text-decoration-line: none;
+  font-weight: 650;
+  text-align: center;
+}
+
+.first-run-button:is(:hover, :focus-visible),
+.first-run-topics a[aria-current] {
+  text-decoration-line: underline;
+  text-underline-offset: .24em;
+}
+
+.first-run-status-row {
+  justify-content: space-between;
+  margin-block-start: 1rem;
+}
+
+.first-run-status-row [role="status"] {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.first-run-grid {
+  display: grid;
+  grid-template-columns: minmax(12rem, 17rem) minmax(0, 1fr);
+  gap: var(--first-run-gap);
+  align-items: start;
+}
+
+.first-run-topics {
+  padding: 1rem;
+}
+
+.first-run-topics ul,
+.first-run-command-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.first-run-topics li + li {
+  border-block-start: 1px solid var(--first-run-edge);
+}
+
+.first-run-topics a {
+  display: block;
+  min-height: 44px;
+  padding-block: .55rem;
+}
+
+.first-run-results {
+  min-width: 0;
+}
+
+.first-run-card {
+  margin-block: 1rem 1.35rem;
+  scroll-margin-top: 5.5rem;
+}
+
+.first-run-card-heading,
+.first-run-card-content {
+  padding: clamp(.95rem, 2.3vw, 1.45rem);
+}
+
+.first-run-card-heading {
+  border-block-end: 1px solid var(--first-run-edge);
+}
+
+.first-run-card-heading h3 {
+  margin-block: .2rem .45rem;
+}
+
+.first-run-card-heading p:last-child,
+.first-run-more:last-child {
+  margin-block-end: 0;
+}
+
+.first-run-card-content h4 {
+  margin-block: .3rem .45rem;
+}
+
+.first-run-checks {
+  padding-inline-start: 1.5rem;
+  margin-block: .5rem 1rem;
+}
+
+.first-run-checks li + li {
+  margin-block-start: .65rem;
+}
+
+.first-run-decisions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-block: 1.2rem;
+}
+
+.first-run-decisions > div {
+  border-inline-start: 2px solid var(--first-run-edge);
+  padding-inline-start: .65rem;
+}
+
+.first-run-decisions dt,
+.first-run-boundaries dt {
+  font-weight: 700;
+}
+
+.first-run-decisions dd,
+.first-run-boundaries dd {
+  margin: .25rem 0 0;
+}
+
+.first-run-command-list {
+  display: grid;
+  gap: .65rem;
+}
+
+.first-run-command {
+  border: 1px solid var(--first-run-edge);
+  border-radius: .65rem;
+  padding: .65rem;
+  min-width: 0;
+}
+
+.first-run-command-head,
+.first-run-code-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .6rem;
+  justify-content: space-between;
+}
+
+.first-run-effect.is-exec {
+  font-weight: 750;
+  border-width: 2px;
+}
+
+.first-run-code-row pre {
+  overflow-x: auto;
+  margin: .4rem 0;
+  max-width: 100%;
+  flex: 1 1 18rem;
+  min-width: 0;
+  padding: .65rem;
+}
+
+.first-run-command-context {
+  margin: .3rem 0 .1rem;
+  font-size: .9rem;
+}
+
+.first-run-boundaries {
+  margin-block-start: var(--first-run-gap);
+}
+
+.first-run-boundaries dd {
+  overflow-wrap: anywhere;
+}
+
+.first-run-boundaries dl {
+  display: grid;
+  gap: .8rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.first-run-page a {
+  text-underline-offset: .2em;
+}
+
+@media (max-width: 56rem) {
+  .first-run-grid { grid-template-columns: minmax(0, 1fr); }
+  .first-run-topics ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .25rem .7rem; }
+  .first-run-topics li { border-block-start: 1px solid var(--first-run-edge); }
+  .first-run-card { scroll-margin-top: 2rem; }
+}
+
+@media (max-width: 35rem) {
+  .first-run-fields,
+  .first-run-decisions,
+  .first-run-topics ul { grid-template-columns: minmax(0, 1fr); }
+  .first-run-status-row { align-items: stretch; }
+  .first-run-control-actions > * { flex: 1 1 auto; }
+  .first-run-code-row .first-run-button { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .first-run-page *, .first-run-page *::before { scroll-behavior: auto; }
+}

@@ -5,6 +5,8 @@ export interface SiteAssets {
   supportScript: string;
   globalStyle: string;
   supportStyle: string;
+  firstRunScript?: string;
+  firstRunStyle?: string;
 }
 
 export const developmentAssets: SiteAssets = {
@@ -12,6 +14,8 @@ export const developmentAssets: SiteAssets = {
   supportScript: "/src/scripts/support.ts",
   globalStyle: "/src/styles/global.css",
   supportStyle: "/src/styles/support.css",
+  firstRunScript: "/src/scripts/first-run.ts",
+  firstRunStyle: "/src/styles/first-run.css",
 };
 
 export const SiteContext = createContext({

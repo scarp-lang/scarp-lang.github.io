@@ -28,6 +28,38 @@ CSS, and JavaScript that browsers consume.
 | Build and development configuration | `scripts/build.ts`, `vite.config.ts` |
 | Styles and static assets | `src/styles/*.css`, `public/` |
 
+## First-run troubleshooting
+
+The [first-run guide source](src/pages/first-run.tsx) offers twelve English/Hindi troubleshooting
+paths. It is separate from the historical homepage examples and from the
+download review snapshot. All topic cards and PATH commands are present in
+the static HTML. With JavaScript enabled, visitors can choose a terminal,
+filter symptoms, copy a literal command, and share the guide state as an
+allowlisted link.
+
+This tool never runs a compiler. A displayed command can read project metadata
+or, where explicitly labeled, run trusted Scarp code in the visitor's own
+terminal. The page does not ask for system logs, paths, filenames, or
+uploads. It keeps no troubleshooting-history storage. The host site's
+existing global theme and navigation behavior is unchanged.
+
+The recipe receipt pins Scarp **v0.0.8-alpha.6** for this route only. Do not
+rewrite `publishedCompiler` or the historical source pin merely because the
+guide uses another verified release.
+
+- `npm run test:first-run` checks state, localized controls, static route
+  fallback contracts for the browser adapter, and copy/link behavior.
+- `npm run test:first-run-render` checks compiled server-rendered markup and
+  page-only asset scope.
+- `npm run test:first-run-recipes` optionally invokes the pinned Scarp binary
+  against synthetic disposable test data. Supply existing absolute
+  `SCARP_FIRST_RUN_BIN` and `SCARP_FIRST_RUN_WORK` paths. Verify the release
+  archive separately; this command checks behavior and version, not archive
+  custody. It checks static verification, exact sample execution, project
+  information, list-only scope, a deliberately broad literal test filter,
+  and the schema-v2 project test result. It does not install dependencies or
+  open a user's existing project.
+
 ## Local development
 
 Use Node.js **26 LTS** and npm.
