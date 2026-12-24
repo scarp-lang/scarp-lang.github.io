@@ -8,7 +8,7 @@
     "dev": "vite",
     "build": "node --import tsx scripts/build.ts",
     "preview": "vite preview --host 0.0.0.0",
-    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.tools.json",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.tools.json && tsc -p tsconfig.first-run-test.json",
     "check:site": "node --experimental-strip-types scripts/check-site.ts",
     "test:nav": "node --import tsx --test scripts/test-mobile-navigation.tsx",
     "test:copy": "node --import tsx --test scripts/test-code-copy.ts",

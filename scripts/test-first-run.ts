@@ -148,7 +148,7 @@ function fixture(launchSearch = "", launchHash = "") {
     }
     item.collections.set("[data-fr-command]", lines);
   }
-  const versions = [new FixtureNode(), new FixtureNode()];
+  const versions: [FixtureNode, FixtureNode] = [new FixtureNode(), new FixtureNode()];
   versions[0].dataset.frLang = "en";
   versions[1].dataset.frLang = "hi";
   root.collections.set("[data-fr-lang]", versions);
@@ -203,7 +203,9 @@ test("navigation and reset change visible cards and produce only canonical share
   assert.equal(guide.get("group").value, "tests");
   assert.equal(guide.get("symptom").value, "test-filter");
   assert.equal(guide.controls.get("test-filter")?.scrolls, 1);
-  assert.match(guide.history[0], /group=tests&symptom=test-filter#guide-test-filter/u);
+  const [firstNavigation] = guide.history;
+  assert.ok(firstNavigation);
+  assert.match(firstNavigation, /group=tests&symptom=test-filter#guide-test-filter/u);
   guide.get("reset").emit("click");
   assert.equal(guide.get("share").attrs.get("href"), "/first-run/");
   assert.equal(guide.controls.get("manifest")?.hidden, false);

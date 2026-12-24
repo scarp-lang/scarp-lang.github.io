@@ -81,8 +81,9 @@ export function readSelection(search: string): FirstRunSelection {
   const raw: Partial<Record<keyof FirstRunSelection, string>> = {};
   for (const key of choiceKeys) {
     const options = query.getAll(key);
-    if (options.length === 1 && options[0].length <= 45) {
-      raw[key] = options[0];
+    const [value] = options;
+    if (options.length === 1 && value !== undefined && value.length <= 45) {
+      raw[key] = value;
     }
   }
   return normalizeSelection(raw);
