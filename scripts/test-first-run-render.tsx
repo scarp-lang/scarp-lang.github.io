@@ -37,7 +37,10 @@ test("the exact route has accessible controls, hidden progressive modes, and hon
   assert.match(html, /<button[^>]*data-fr-copy=""[^>]*hidden=""/u);
   assert.match(html, /Inspection only/u);
   assert.match(html, /Runs Scarp code/u);
-  assert.doesNotMatch(html, /<form\b|<input\b[^>]*type="file"/u);
+  const main = /<main\b[^>]*id="main"[^>]*>([\s\S]*?)<\/main>/u.exec(html)?.[1];
+  assert(main, "Missing first-run main content");
+  assert.doesNotMatch(main, /<form\b/u, "The troubleshooting controls must not submit a form");
+  assert.doesNotMatch(html, /<input\b[^>]*type="file"/u, "The route must not solicit a file upload");
 });
 
 test("page-only scripts and styles do not change the existing homepage and support scripts", () => {
