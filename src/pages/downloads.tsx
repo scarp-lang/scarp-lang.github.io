@@ -25,6 +25,24 @@ export default function DownloadsPage() {
         </p>
       </section>
 
+      <aside className="wrap" aria-labelledby="upstream-prerelease">
+        <h2 id="upstream-prerelease">Newer compiler: Scarp v0.0.8-alpha.9</h2>
+        <p>
+          The official compiler prerelease improves CLI diagnostics, without changing the language.
+          Its release page has the Windows x64, Linux x64, and macOS ARM64 archives
+          and their own SHA-256 checksums.
+        </p>
+        <p>
+          <a className="inline-link" href="https://github.com/scarp-lang/scarp/releases/tag/v0.0.8-alpha.9">
+            View alpha.9 release notes and checksums
+          </a>
+        </p>
+        <p className="small muted">
+          The reviewed snapshot and checksums below still refer to {publishedCompiler.tag}.
+          Do not use them to verify an alpha.9 download.
+        </p>
+      </aside>
+
       <section className="wrap download-grid" aria-label="Published Scarp downloads">
         {publishedDownloads.map((item) => (
           <article key={item.file} className="download-card">
