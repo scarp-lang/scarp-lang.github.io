@@ -25,24 +25,6 @@ export default function DownloadsPage() {
         </p>
       </section>
 
-      <aside className="wrap" aria-labelledby="upstream-prerelease">
-        <h2 id="upstream-prerelease">Newer compiler: Scarp v0.0.8-alpha.9</h2>
-        <p>
-          The official compiler prerelease improves CLI diagnostics, without changing the language.
-          Its release page has the Windows x64, Linux x64, and macOS ARM64 archives
-          and their own SHA-256 checksums.
-        </p>
-        <p>
-          <a className="inline-link" href="https://github.com/scarp-lang/scarp/releases/tag/v0.0.8-alpha.9">
-            View alpha.9 release notes and checksums
-          </a>
-        </p>
-        <p className="small muted">
-          The reviewed snapshot and checksums below still refer to {publishedCompiler.tag}.
-          Do not use them to verify an alpha.9 download.
-        </p>
-      </aside>
-
       <section className="wrap download-grid" aria-label="Published Scarp downloads">
         {publishedDownloads.map((item) => (
           <article key={item.file} className="download-card">
@@ -204,8 +186,9 @@ export default function DownloadsPage() {
           has separate instructions pinned to {project.tag}; do not use its old
           CLI commands with the new package.
         </p>
-        <h2>New in {publishedCompiler.tag}: collection access and runtime improvements</h2>
-        <p>MapKey constraints, Option-returning map_get, array_get and list_get, tensor differentiation and runtime accounting improvements are described in <a href="/news/v008-alpha1-collections-runtime/">the current release guide</a>. Native packages became available on 2 December 2026.</p>
+        <h2>New in {publishedCompiler.tag}: project rebuild inspection and test sharding</h2>
+        <p>Use <code>scarp inspect modules --affected=ID</code> to find transitive importers and dependency-first rebuild waves. Use <code>scarp test --shard INDEX/TOTAL</code> to split a filtered test inventory deterministically (indices start at 1). See the <a href={publishedCompiler.release}>official release notes</a>.</p>
+        <p>For previous changes to collection access, tensor differentiation and runtime accounting, see the <a href="/news/v008-alpha1-collections-runtime/">v0.0.8-alpha.1 release guide</a>.</p>
         <p>The earlier v0.0.7-alpha.5 introduced shaped tensors, broadcasting, batched matrix multiplication, bounded automatic differentiation with SGD/Adam/AdamW, explicit signed/unsigned types through 128 bits, and checksummed BigInt file conversion. It can emit standalone Linux x86-64 ELF64 executables for a restricted pure scalar subset; unsupported features, including tensor-native compilation, are rejected. <code>scarp exec</code> remains interpreter-backed, and <code>scarp native-object</code> continues to produce relocatable objects. New projects use <code>scarp.project</code>. Read <a href="/news/v007-alpha5-tensors-native/">the alpha.5 release guide</a>, <a href="/news/v007-alpha4-recursion-bigint/">the alpha.4 history</a> and <a href={publishedCompiler.release}>official release notes</a>.</p>
         <p>For the earlier Rust callable handles and execution receipts, see
           <a href="/news/alpha19-host-callables/"> the alpha.19 guide</a>.</p>

@@ -1,0 +1,4 @@
+# Exact CLI fixtures must not depend on core.autocrlf.
+src/examples/**/*.srp text eol=lf
+src/examples/**/*.stdin text eol=lf
+src/examples/**/*.stdout text eol=lf

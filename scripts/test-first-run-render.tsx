@@ -58,7 +58,7 @@ test("page-only scripts and styles do not change the existing homepage and suppo
   }
 });
 
-test("older reviewed downloads and newly verified troubleshooting snapshot remain distinct", () => {
+test("reviewed downloads and independently pinned troubleshooting snapshot remain distinct", () => {
   const guide = renderGuide();
   assert.match(guide, /0\.0\.8-alpha\.6/u);
   const released = findPage("/releases/");

@@ -1,6 +1,5 @@
 import Article from "../layouts/Article.tsx";
 import { huggingFace } from "../data/project.ts";
-import { publishedCompiler } from "../data/releases.ts";
 
 export default function ArticlePage() {
   return (
@@ -55,7 +54,7 @@ export default function ArticlePage() {
         <a href="/news/alpha6-ranking-temperature/">tested numerical examples</a>.
       </p>
       <h2 id="alpha5-tensors">Published alpha.5 · tensors and differentiation</h2>
-      <p>The reviewed <a href={publishedCompiler.release}>{publishedCompiler.tag}</a> release
+      <p>The historical <a href="/news/v007-alpha5-tensors-native/">v0.0.7-alpha.5 release</a>
         adds interpreter-backed shaped float tensors, broadcasting, batched matrix multiplication,
         reshaping, reductions, bounded reverse-mode automatic differentiation and SGD/Adam/AdamW
         training updates. See <a href="/news/v007-alpha5-tensors-native/">the release evidence and limits</a>.

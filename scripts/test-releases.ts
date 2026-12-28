@@ -6,11 +6,11 @@ import { ecosystemProjects } from "../src/data/ecosystem.ts";
 
 test("latest public prerelease is separate from the verified website baseline", () => {
   assert.equal(project.tag, "v0.0.5-alpha.1");
-  assert.equal(publishedCompiler.tag, "v0.0.8-alpha.1");
+  assert.equal(publishedCompiler.tag, "v0.0.9-alpha.2");
   assert.notEqual(project.source, publishedCompiler.sourceCommit);
-  assert.equal(publishedCompiler.reviewed, "2026-12-02");
-  assert.equal(publishedCompiler.publishedAt, "2026-12-01T15:44:11Z");
-  assert.equal(publishedCompiler.sourceCommit, "1fb543716cdac3ecf99d271a071c3129cfc6ab86");
+  assert.equal(publishedCompiler.reviewed, "2026-12-28");
+  assert.equal(publishedCompiler.publishedAt, "2026-12-28T05:44:51Z");
+  assert.equal(publishedCompiler.sourceCommit, "45233a9e7dac6742465377edbeba40a69a81ed59");
   assert(publishedCompiler.release.endsWith("/" + publishedCompiler.tag));
   assert.equal(publishedCompiler.status, "experimental-prerelease");
   assert.equal(ecosystemProjects.find(item => item.id === "compiler")?.version, publishedCompiler.tag);
@@ -21,9 +21,9 @@ test("latest public prerelease is separate from the verified website baseline", 
 
 test("all three public archive SHA-256 digests and links match the release", () => {
   const expected = new Map([
-    ["scarp-0.0.8-alpha.1-x86_64-pc-windows-msvc.zip", "8874c36065f438b5d2dd0edd332f1df29eb13b055bfa968786e620e19575b9f7"],
-    ["scarp-0.0.8-alpha.1-x86_64-unknown-linux-gnu.tar.gz", "9d13fa9c2393d477d8d0dc6093ef9ecc6255402f74486a201ebf3b87f3b16661"],
-    ["scarp-0.0.8-alpha.1-aarch64-apple-darwin.tar.gz", "900900187f7430c2fa46a1f26f9198c0b874084e8aa621bdbaad971ee9792284"],
+    ["scarp-0.0.9-alpha.2-x86_64-pc-windows-msvc.zip", "dba73df8f2506ca1f4534d452e145c006c37174832d2e4d40bac7c9d706d1159"],
+    ["scarp-0.0.9-alpha.2-x86_64-unknown-linux-gnu.tar.gz", "4282818d0887a98bf352d63791a48aad6092c69afd1d27fcce8ebf848c758961"],
+    ["scarp-0.0.9-alpha.2-aarch64-apple-darwin.tar.gz", "0c0c252a9c7e8c32551c1021c1b650b40f70c761b6bb13c68341c7b19af13d45"],
   ]);
   assert.equal(publishedDownloads.length, 3);
   assert.equal(new Set(publishedDownloads.map(item => item.file)).size, 3);
@@ -31,9 +31,9 @@ test("all three public archive SHA-256 digests and links match the release", () 
     assert.equal(item.hash, expected.get(item.file), item.file);
     assert(item.file.startsWith("scarp-" + publishedCompiler.version + "-"), item.file);
     assert.match(item.hash, /^[0-9a-f]{64}$/);
-    assert.equal(publishedDownloadUrl(item.file), "https://github.com/scarp-lang/scarp/releases/download/v0.0.8-alpha.1/" + item.file);
+    assert.equal(publishedDownloadUrl(item.file), "https://github.com/scarp-lang/scarp/releases/download/v0.0.9-alpha.2/" + item.file);
     assert(publishedDownloadUrl(item.file + ".sha256").endsWith(item.file + ".sha256"));
   }
   assert.equal(downloads.length, 3, "Preserve older baseline machine-readable archives");
-  assert(publishedDownloadUrl("SHA256SUMS").endsWith("/v0.0.8-alpha.1/SHA256SUMS"));
+  assert(publishedDownloadUrl("SHA256SUMS").endsWith("/v0.0.9-alpha.2/SHA256SUMS"));
 });

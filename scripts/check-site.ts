@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFile, readdir, stat } from 'node:fs/promises';
-import { join, resolve } from 'node:path';
+import { isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { runInNewContext } from 'node:vm';
 import { project } from '../src/data/project.ts';
 import { publishedCompiler } from '../src/data/releases.ts';
@@ -8,6 +8,8 @@ import { ecosystemReviewedOn } from '../src/data/ecosystem.ts';
 import { accessibilityProblems } from './accessibility-contracts.ts';
 
 const root = resolve('dist');
+// Keep filesystem containment native, but use forward slashes in web URLs.
+const routeFromPath = (path: string) => '/' + relative(root, path).split(sep).join('/');
 async function walk(directory: string): Promise<string[]> {
   const entries = await readdir(directory, { withFileTypes: true });
   return (await Promise.all(entries.map(entry => entry.isDirectory() ? walk(join(directory, entry.name)) : join(directory, entry.name)))).flat();
@@ -33,7 +35,7 @@ assert.equal(faviconIco.subarray(0, 4).toString('hex'), '00000100', 'Invalid ICO
 
 
 /* Guard generated JavaScript/CSS bundle sizes; not a Core Web Vitals claim. */
-for (const file of files.filter(path => /\/assets\/[^/]+\.(?:js|css)$/.test(path))) {
+for (const file of files.filter(path => /\/assets\/[^/]+\.(?:js|css)$/.test(routeFromPath(path)))) {
   const bytes = (await stat(file)).size;
   assert(bytes <= 128 * 1024, `Oversized frontend asset (${bytes} bytes): ${file}`);
 }
@@ -66,9 +68,10 @@ for (const page of pages) {
   const html = await readFile(page, 'utf8');
   for (const [, attribute, raw] of html.matchAll(/\b(href|src)="([^"]*)"/g)) {
     if (!raw || /^(https?:|mailto:|data:|\/\/)/.test(raw)) continue;
-    const url = new URL(raw.replaceAll('&amp;', '&'), `https://scarp-lang.github.io/${page.slice(root.length + 1)}`);
+    const url = new URL(raw.replaceAll('&amp;', '&'), project.origin + routeFromPath(page));
     let path = resolve(root, '.' + decodeURIComponent(url.pathname));
-    assert(path.startsWith(root + '/') || path === root, `Escaping URL: ${raw}`);
+    const localPath = relative(root, path);
+    assert(!isAbsolute(localPath) && localPath !== '..' && !localPath.startsWith('..' + sep), `Escaping URL: ${raw}`);
     const info = await stat(path).catch(() => assert.fail(`Broken ${attribute} ${raw} in ${page}`));
     if (info.isDirectory()) path = join(path, 'index.html');
     await stat(path);
@@ -122,8 +125,8 @@ for (const item of downloads) {
   assert.match(item.hash, /^[0-9a-f]{64}$/);
 }
 const sitemap = await readFile(join(root, 'sitemap.xml'), 'utf8');
-for (const page of pages.filter(path => !path.endsWith('/404.html') && !/\/downloads\/(?:windows|linux|macos)\/latest\/index\.html$/.test(path))) {
-  const route = page.slice(root.length).replace(/index\.html$/, '');
+for (const page of pages.map(routeFromPath).filter(path => !path.endsWith('/404.html') && !/\/downloads\/(?:windows|linux|macos)\/latest\/index\.html$/.test(path))) {
+  const route = page.replace(/index\.html$/, '');
   assert(sitemap.includes(`<loc>https://scarp-lang.github.io${route}</loc>`), `Sitemap missing ${route}`);
 }
 assert(!sitemap.includes('/404'), '404 must not be indexed');

@@ -45,6 +45,19 @@ test("stable permanent routes are valid, noindex pages with explicit reviewed fa
   assert.equal(isLatestPlatform("__proto__"), false);
 });
 
+test("Downloads shows the reviewed release, its exact archives, and the historical guide separately", () => {
+  const page = findPage("/downloads");
+  assert(page);
+  const html = renderPage(page, developmentAssets);
+  assert(html.includes("Scarp v0.0.9-alpha.2"));
+  assert(html.includes("scarp test --shard INDEX/TOTAL"));
+  assert(html.includes('href="/news/v008-alpha1-collections-runtime/"'));
+  for (const item of publishedDownloads) {
+    assert(html.includes(publishedDownloadUrl(item.file)));
+    assert(html.includes(item.hash));
+  }
+});
+
 test("select newest published prerelease by publication timestamp, not API array order", () => {
   const releases = [older, newer];
   for (const platform of Object.keys(latestDownloadPlatforms) as Array<keyof typeof latestDownloadPlatforms>) {
@@ -58,14 +71,14 @@ test("select newest published prerelease by publication timestamp, not API array
   }
 });
 
-test("v0.0.8-alpha.1 published archive metadata resolves each permanent download", () => {
-  const version = "v0.0.8-alpha.1";
+test("v0.0.9-alpha.2 published archive metadata resolves each permanent download", () => {
+  const version = "v0.0.9-alpha.2";
   const archives = [
-    { ...asset("windows", version), size: 2133770 },
-    { ...asset("linux", version), size: 2076626 },
-    { ...asset("macos", version), size: 1912212 },
+    { ...asset("windows", version), size: 2274487 },
+    { ...asset("linux", version), size: 2201485 },
+    { ...asset("macos", version), size: 2013380 },
   ];
-  const current = published(version, "2026-12-01T15:44:11Z", archives);
+  const current = published(version, "2026-12-28T05:44:51Z", archives);
   for (const platform of Object.keys(latestDownloadPlatforms) as Array<keyof typeof latestDownloadPlatforms>) {
     const expected = asset(platform, version);
     assert.deepEqual(selectLatestDownload([newer, current], platform), {

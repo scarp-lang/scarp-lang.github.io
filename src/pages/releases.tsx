@@ -31,12 +31,10 @@ export default function ReleasesPage() {
           <h2>{publishedCompiler.tag}</h2>
         </div>
         <div className="prose">
-          <h3>Option-returning collection access, tensor differentiation and runtime improvements.</h3>
-          <p>The previous v0.0.7-alpha.5 introduced shaped floating-point tensors, broadcasting, batched matrix multiplication, reshape, transpose, concatenation and reductions. The interpreter supports bounded reverse-mode differentiation and SGD, Adam and AdamW optimizer updates.</p>
-          <p>In that earlier release, explicit fixed-width signed and unsigned integers through 128 bits, Integral and Bitwise generic constraints, checksummed SCBIGV01 BigInt conversion and path-sensitive interpreter binding retirement were introduced. Tensor graphs and optimizers have explicit resource budgets.</p>
-          <p><strong><code>scarp exec</code> still interprets Scarp source.</strong> The experimental Linux x86-64 ELF64 executable output accepts only a bounded pure scalar subset and rejects unsupported constructs. The older <code>scarp native-object</code> emits relocatable objects; neither is a general compiler or stable ABI.</p>
-          <p>The v0.0.8 series begins with MapKey constraints, Option-returning collection access, verified scalar IR improvements, extended tensor differentiation and runtime accounting. Native packages became available on 2 December 2026.</p>
-          <p>Read <a href="/news/v008-alpha1-collections-runtime/">the current release overview</a>, <a href="/news/v007-alpha5-tensors-native/">the historical alpha.5 release overview</a>,{" "}<a href="/news/v007-alpha4-recursion-bigint/">historical alpha.4 coverage</a>,{" "}<a href="/news/v007-alpha3-generics-native/">historical alpha.3 coverage</a>,{" "}<a href="/news/v007-alpha1-native-loops/">the historical v0.0.7-alpha.1 overview</a>,{" "}<a href="/news/alpha20-native-decimal-tuples/">alpha.20 history</a>, or <a href={publishedCompiler.release}>official release notes</a>.</p>
+          <h3>Import rebuild inspection, test sharding and bounded native matching.</h3>
+          <p><code>scarp inspect modules --affected=ID</code> lists transitive importers and dependency-first rebuild waves. Its <code>next_hop</code> field explains the route from each importer to the changed module. <code>scarp test --shard INDEX/TOTAL</code> selects a deterministic slice of the filtered test inventory.</p>
+          <p>Conditional branches can infer map types from concrete sibling literals. Incompatible result types are still rejected. Native x86-64 and freestanding C11 support integer and Boolean matching, not native string or payload-bearing variant matching. <strong><code>scarp exec</code> remains interpreter-backed.</strong></p>
+          <p>See the <a href={publishedCompiler.release}>official release notes</a>, the <a href="/news/v008-alpha1-collections-runtime/">earlier collection and runtime release overview</a>, or the <a href="/news/v007-alpha5-tensors-native/">historical tensor and native release overview</a>.</p>
           <p>
             Pre-built archives cover Windows x64, Linux x64 GNU and macOS
             Apple Silicon. This is an alpha, not a stable compiler.
